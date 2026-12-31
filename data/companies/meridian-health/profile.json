@@ -1,0 +1,18 @@
+{
+  "slug": "meridian-health",
+  "name": "Meridian Clinical Cloud",
+  "tagline": "HIPAA-Aligned FHIR Interoperability & Zero-Leakage ePHI Exchange",
+  "description": "Clinical telemetry and HL7/FHIR data routing platform serving hospital networks with automated authorization boundary verification and strict ePHI redaction across all pipelines.",
+  "industry": "HealthTech & Clinical Data",
+  "headquarters": "Boston, United States",
+  "website": "https://meridianhealth.example.com",
+  "securityContactEmail": "security@meridianhealth.example.com",
+  "securityPolicyUrl": "https://meridianhealth.example.com/security",
+  "githubOrgUrl": "https://github.com/meridianhealth-example",
+  "trustCenterLinks": [
+    {
+      "label": "HIPAA Safeguards",
+      "url": "https://meridianhealth.example.com/hipaa"
+    }
+  ]
+}

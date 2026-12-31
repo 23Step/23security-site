@@ -1,0 +1,476 @@
+{
+  "companySlug": "aegis-pay",
+  "companyName": "AegisPay Financial",
+  "visibility": "public",
+  "latestRunId": "run_aegis_002",
+  "runs": [
+    {
+      "runId": "run_aegis_001",
+      "commitSha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-10-05T15:10:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 412,
+        "totalBytesAnalyzed": 1840000
+      },
+      "profiles": [
+        "pci-dss-qsa",
+        "tiber-eu",
+        "dora-tlpt",
+        "cbest",
+        "star-fs"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_aegis_001",
+            "companySlug": "aegis-pay",
+            "repositoryId": "741902331",
+            "commitSha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 817,
+            "maxScore": 950,
+            "grade": "B",
+            "severityCounts": {
+              "critical": 0,
+              "high": 1,
+              "medium": 2,
+              "low": 3,
+              "info": 4
+            },
+            "domainCoverageScore": 92,
+            "tokenUsage": {
+              "inputTokens": 215000,
+              "outputTokens": 14100,
+              "totalTokens": 229100
+            },
+            "profiles": [
+              {
+                "profileId": "pci-dss-qsa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:cf5faffeac10e9ea4434db677a61d3f684db46916179988c981043189f42ce8d"
+              },
+              {
+                "profileId": "tiber-eu",
+                "version": "1.0.0",
+                "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+              },
+              {
+                "profileId": "dora-tlpt",
+                "version": "1.0.0",
+                "promptDigest": "sha256:e8bf53ca17d15e853d0cb28525902afee5695449b3de02cb662e40e6d9a1038c"
+              },
+              {
+                "profileId": "cbest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3a704b49477153916d2849b8b7d0c1fe783d7d8dd6421c28f7bbf15cbbb5aea1"
+              },
+              {
+                "profileId": "star-fs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:94a9ea6b1c518df7e40d0b64a18995e9dbcef37510a54454697bf683b2efaada"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "741902331",
+              "sha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_aegis_001_gemini"
+            },
+            "attestedAt": "2026-10-05T15:10:00.000Z"
+          },
+          "payloadSha256": "sha256:ef0e7df102e937ec044b731a6cf87538183ee01014bf2ffebf510e4bb7f2ae49",
+          "signature": "JymY32YH0iZL8iwwqNN-RSN1dfVoeUYgKHOSp3TN1uO0VpU-CMTj14UAx3tAJqetbJHOwace2dNxR0IG3OQ4Dg"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_aegis_001",
+            "companySlug": "aegis-pay",
+            "repositoryId": "741902331",
+            "commitSha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 863,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 3,
+              "low": 2,
+              "info": 5
+            },
+            "domainCoverageScore": 94,
+            "tokenUsage": {
+              "inputTokens": 215000,
+              "outputTokens": 15800,
+              "totalTokens": 230800
+            },
+            "profiles": [
+              {
+                "profileId": "pci-dss-qsa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:cf5faffeac10e9ea4434db677a61d3f684db46916179988c981043189f42ce8d"
+              },
+              {
+                "profileId": "tiber-eu",
+                "version": "1.0.0",
+                "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+              },
+              {
+                "profileId": "dora-tlpt",
+                "version": "1.0.0",
+                "promptDigest": "sha256:e8bf53ca17d15e853d0cb28525902afee5695449b3de02cb662e40e6d9a1038c"
+              },
+              {
+                "profileId": "cbest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3a704b49477153916d2849b8b7d0c1fe783d7d8dd6421c28f7bbf15cbbb5aea1"
+              },
+              {
+                "profileId": "star-fs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:94a9ea6b1c518df7e40d0b64a18995e9dbcef37510a54454697bf683b2efaada"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "741902331",
+              "sha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_aegis_001_opus"
+            },
+            "attestedAt": "2026-10-05T15:10:00.000Z"
+          },
+          "payloadSha256": "sha256:ebc094681ad67a748742486c23d85b5ed106ee4a1cb90501022dd1168803b63a",
+          "signature": "yXh8gfAFoNCvZy9mpW09UBrKqkxxh1V3BJ6C5szAzeXin_HTxnIrwYKBKe4JJ0YStabc08_PUBcVFwUcOxnaCA"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_aegis_001",
+            "companySlug": "aegis-pay",
+            "repositoryId": "741902331",
+            "commitSha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 886,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 2,
+              "info": 3
+            },
+            "domainCoverageScore": 95,
+            "tokenUsage": {
+              "inputTokens": 215000,
+              "outputTokens": 13700,
+              "totalTokens": 228700
+            },
+            "profiles": [
+              {
+                "profileId": "pci-dss-qsa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:cf5faffeac10e9ea4434db677a61d3f684db46916179988c981043189f42ce8d"
+              },
+              {
+                "profileId": "tiber-eu",
+                "version": "1.0.0",
+                "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+              },
+              {
+                "profileId": "dora-tlpt",
+                "version": "1.0.0",
+                "promptDigest": "sha256:e8bf53ca17d15e853d0cb28525902afee5695449b3de02cb662e40e6d9a1038c"
+              },
+              {
+                "profileId": "cbest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3a704b49477153916d2849b8b7d0c1fe783d7d8dd6421c28f7bbf15cbbb5aea1"
+              },
+              {
+                "profileId": "star-fs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:94a9ea6b1c518df7e40d0b64a18995e9dbcef37510a54454697bf683b2efaada"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "741902331",
+              "sha": "7d3e9a1c5b824f60e1d4a7b9c2f5e8a1d3b64011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_aegis_001_astra"
+            },
+            "attestedAt": "2026-10-05T15:10:00.000Z"
+          },
+          "payloadSha256": "sha256:b02c4b47bf534db98a3b25f48c0554ca538fe84c8cbd30f3c1b0014b4bfa9624",
+          "signature": "YBh0hTvH2gXmfO_Rf_skJHWuLy3nJbdluCEKMIPHyezJobugHDaMmxqgduKeFM0Jac_67m16-EMjg1J6BRxkDA"
+        }
+      ]
+    },
+    {
+      "runId": "run_aegis_002",
+      "commitSha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-12-21T17:45:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 438,
+        "totalBytesAnalyzed": 1924000
+      },
+      "profiles": [
+        "pci-dss-qsa",
+        "tiber-eu",
+        "dora-tlpt",
+        "cbest",
+        "star-fs",
+        "icast"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_aegis_002",
+            "companySlug": "aegis-pay",
+            "repositoryId": "741902331",
+            "commitSha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 879,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 3,
+              "info": 2
+            },
+            "domainCoverageScore": 95,
+            "tokenUsage": {
+              "inputTokens": 229000,
+              "outputTokens": 14900,
+              "totalTokens": 243900
+            },
+            "profiles": [
+              {
+                "profileId": "pci-dss-qsa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:cf5faffeac10e9ea4434db677a61d3f684db46916179988c981043189f42ce8d"
+              },
+              {
+                "profileId": "tiber-eu",
+                "version": "1.0.0",
+                "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+              },
+              {
+                "profileId": "dora-tlpt",
+                "version": "1.0.0",
+                "promptDigest": "sha256:e8bf53ca17d15e853d0cb28525902afee5695449b3de02cb662e40e6d9a1038c"
+              },
+              {
+                "profileId": "cbest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3a704b49477153916d2849b8b7d0c1fe783d7d8dd6421c28f7bbf15cbbb5aea1"
+              },
+              {
+                "profileId": "star-fs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:94a9ea6b1c518df7e40d0b64a18995e9dbcef37510a54454697bf683b2efaada"
+              },
+              {
+                "profileId": "icast",
+                "version": "1.0.0",
+                "promptDigest": "sha256:0140f5c9bdcced23ddcdc63774742c6b24a2ebe6896963650bd4a29baecc454a"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "741902331",
+              "sha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_aegis_002_gemini"
+            },
+            "attestedAt": "2026-12-21T17:45:00.000Z"
+          },
+          "payloadSha256": "sha256:eddb90103a262a6028cfe8bd73f9e82b78b1222f26f9887fb443cfce2c3ebeaf",
+          "signature": "vQ2IV_TxfxTFxBDINKmvhOXuVl6FSgdjrzZ6zZZKcA5gwN7EGV8m5PfHj95_CGBub2PgSron49U1i9nmkJtkAQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_aegis_002",
+            "companySlug": "aegis-pay",
+            "repositoryId": "741902331",
+            "commitSha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 902,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 3,
+              "info": 4
+            },
+            "domainCoverageScore": 96,
+            "tokenUsage": {
+              "inputTokens": 229000,
+              "outputTokens": 16200,
+              "totalTokens": 245200
+            },
+            "profiles": [
+              {
+                "profileId": "pci-dss-qsa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:cf5faffeac10e9ea4434db677a61d3f684db46916179988c981043189f42ce8d"
+              },
+              {
+                "profileId": "tiber-eu",
+                "version": "1.0.0",
+                "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+              },
+              {
+                "profileId": "dora-tlpt",
+                "version": "1.0.0",
+                "promptDigest": "sha256:e8bf53ca17d15e853d0cb28525902afee5695449b3de02cb662e40e6d9a1038c"
+              },
+              {
+                "profileId": "cbest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3a704b49477153916d2849b8b7d0c1fe783d7d8dd6421c28f7bbf15cbbb5aea1"
+              },
+              {
+                "profileId": "star-fs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:94a9ea6b1c518df7e40d0b64a18995e9dbcef37510a54454697bf683b2efaada"
+              },
+              {
+                "profileId": "icast",
+                "version": "1.0.0",
+                "promptDigest": "sha256:0140f5c9bdcced23ddcdc63774742c6b24a2ebe6896963650bd4a29baecc454a"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "741902331",
+              "sha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_aegis_002_opus"
+            },
+            "attestedAt": "2026-12-21T17:45:00.000Z"
+          },
+          "payloadSha256": "sha256:522f297046159ee6ca44cab2fbeb82f21ba0f1d15a1166d7e1c7c7b80d0fa81e",
+          "signature": "CTSY9bDNBfKOlxnGSCe04GWnl1a_mD0aSIuIvSJo_ULVJiju_WoxwOTZ5H5Pba5Rkirb5PhABX32n2cxHZxsDw"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_aegis_002",
+            "companySlug": "aegis-pay",
+            "repositoryId": "741902331",
+            "commitSha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 934,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 2,
+              "info": 3
+            },
+            "domainCoverageScore": 99,
+            "tokenUsage": {
+              "inputTokens": 229000,
+              "outputTokens": 14400,
+              "totalTokens": 243400
+            },
+            "profiles": [
+              {
+                "profileId": "pci-dss-qsa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:cf5faffeac10e9ea4434db677a61d3f684db46916179988c981043189f42ce8d"
+              },
+              {
+                "profileId": "tiber-eu",
+                "version": "1.0.0",
+                "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+              },
+              {
+                "profileId": "dora-tlpt",
+                "version": "1.0.0",
+                "promptDigest": "sha256:e8bf53ca17d15e853d0cb28525902afee5695449b3de02cb662e40e6d9a1038c"
+              },
+              {
+                "profileId": "cbest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3a704b49477153916d2849b8b7d0c1fe783d7d8dd6421c28f7bbf15cbbb5aea1"
+              },
+              {
+                "profileId": "star-fs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:94a9ea6b1c518df7e40d0b64a18995e9dbcef37510a54454697bf683b2efaada"
+              },
+              {
+                "profileId": "icast",
+                "version": "1.0.0",
+                "promptDigest": "sha256:0140f5c9bdcced23ddcdc63774742c6b24a2ebe6896963650bd4a29baecc454a"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "741902331",
+              "sha": "8e4f0b2d6c935a71f2e5b8c0d3a6f9b2e4c75122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_aegis_002_astra"
+            },
+            "attestedAt": "2026-12-21T17:45:00.000Z"
+          },
+          "payloadSha256": "sha256:bc7893de260039d694e2e09466816639177399fa7f5806079d59353ba326da0a",
+          "signature": "-dUQDpb8a_FmGIU5gi_6xATYJTRGSEcC6gbuGkz7cGyHUt-RandCE3xQVhOIZNWBa7wmwXRLc3tF-jZxR5fvDQ"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "companySlug": "solaris-agents",
+  "companyName": "Solaris Agentic Systems",
+  "visibility": "public",
+  "latestRunId": "run_solaris_001",
+  "runs": [
+    {
+      "runId": "run_solaris_001",
+      "commitSha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-12-23T09:15:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 184,
+        "totalBytesAnalyzed": 780000
+      },
+      "profiles": [
+        "owasp-llm-agentic",
+        "owasp-asvs",
+        "crest",
+        "icast"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_solaris_001",
+            "companySlug": "solaris-agents",
+            "repositoryId": "440192837",
+            "commitSha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 841,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 1,
+              "medium": 1,
+              "low": 3,
+              "info": 4
+            },
+            "domainCoverageScore": 94,
+            "tokenUsage": {
+              "inputTokens": 108000,
+              "outputTokens": 8300,
+              "totalTokens": 116300
+            },
+            "profiles": [
+              {
+                "profileId": "owasp-llm-agentic",
+                "version": "1.0.0",
+                "promptDigest": "sha256:47b38f4a50814276c5761f1f8635ec057ae8c1b3ed5893d48d2e869d4152835e"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              },
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "icast",
+                "version": "1.0.0",
+                "promptDigest": "sha256:0140f5c9bdcced23ddcdc63774742c6b24a2ebe6896963650bd4a29baecc454a"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "440192837",
+              "sha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_solaris_001_gemini"
+            },
+            "attestedAt": "2026-12-23T09:15:00.000Z"
+          },
+          "payloadSha256": "sha256:b58d7bc1099fdfa645c66df97996cf621a9b6823d3a84ef4fd99160645f7574e",
+          "signature": "XfQlTV_nPT8ztCmPs0oZNbGvQscHu3jjMrWfan8iYm8FGoJDbbhbE1neemMvo9ERUC4_eYSo-nEuPVgobHI5BQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_solaris_001",
+            "companySlug": "solaris-agents",
+            "repositoryId": "440192837",
+            "commitSha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 811,
+            "maxScore": 950,
+            "grade": "B",
+            "severityCounts": {
+              "critical": 0,
+              "high": 1,
+              "medium": 2,
+              "low": 4,
+              "info": 5
+            },
+            "domainCoverageScore": 91,
+            "tokenUsage": {
+              "inputTokens": 108000,
+              "outputTokens": 9100,
+              "totalTokens": 117100
+            },
+            "profiles": [
+              {
+                "profileId": "owasp-llm-agentic",
+                "version": "1.0.0",
+                "promptDigest": "sha256:47b38f4a50814276c5761f1f8635ec057ae8c1b3ed5893d48d2e869d4152835e"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              },
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "icast",
+                "version": "1.0.0",
+                "promptDigest": "sha256:0140f5c9bdcced23ddcdc63774742c6b24a2ebe6896963650bd4a29baecc454a"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "440192837",
+              "sha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_solaris_001_opus"
+            },
+            "attestedAt": "2026-12-23T09:15:00.000Z"
+          },
+          "payloadSha256": "sha256:9b8dcc9669f0780a3054df0573b6597048746566a010ae44f1a1ab4e18f819e4",
+          "signature": "u8GcJuciuCpBEbm28lazl-OdRxnSlDevxVbhK109fTKh4hZv5NcVDGSDyQ297RMcSR3cnmeC65bVXsqOtpQABA"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_solaris_001",
+            "companySlug": "solaris-agents",
+            "repositoryId": "440192837",
+            "commitSha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 859,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 3,
+              "low": 3,
+              "info": 3
+            },
+            "domainCoverageScore": 95,
+            "tokenUsage": {
+              "inputTokens": 108000,
+              "outputTokens": 8100,
+              "totalTokens": 116100
+            },
+            "profiles": [
+              {
+                "profileId": "owasp-llm-agentic",
+                "version": "1.0.0",
+                "promptDigest": "sha256:47b38f4a50814276c5761f1f8635ec057ae8c1b3ed5893d48d2e869d4152835e"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              },
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "icast",
+                "version": "1.0.0",
+                "promptDigest": "sha256:0140f5c9bdcced23ddcdc63774742c6b24a2ebe6896963650bd4a29baecc454a"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "440192837",
+              "sha": "b2c5d8e1f4a790b3c6d9e2f5a8b1c4d7e0f30011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_solaris_001_astra"
+            },
+            "attestedAt": "2026-12-23T09:15:00.000Z"
+          },
+          "payloadSha256": "sha256:d829bb33067bca8fe21223350134a7df005ff690512315b3a4dbfb5f3e27da63",
+          "signature": "vqZZR8IP9hf92tqO7UKCYVbdv5pF8naUnSJPzSoIZKLgoqWBlxm7rQEnIROBM8KPXqQZ-x2DzAREtqIAV2f4BQ"
+        }
+      ]
+    }
+  ]
+}

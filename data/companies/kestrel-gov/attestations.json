@@ -1,0 +1,444 @@
+{
+  "companySlug": "kestrel-gov",
+  "companyName": "Kestrel Sovereign GovCloud",
+  "visibility": "public",
+  "latestRunId": "run_kestrel_002",
+  "runs": [
+    {
+      "runId": "run_kestrel_001",
+      "commitSha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-11-12T05:00:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 305,
+        "totalBytesAnalyzed": 1320000
+      },
+      "profiles": [
+        "fedramp-3pao",
+        "ncsc-check",
+        "nist-sp-800-115",
+        "nis2"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_kestrel_001",
+            "companySlug": "kestrel-gov",
+            "repositoryId": "659812440",
+            "commitSha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 888,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 2,
+              "info": 3
+            },
+            "domainCoverageScore": 96,
+            "tokenUsage": {
+              "inputTokens": 164000,
+              "outputTokens": 10900,
+              "totalTokens": 174900
+            },
+            "profiles": [
+              {
+                "profileId": "fedramp-3pao",
+                "version": "1.0.0",
+                "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+              },
+              {
+                "profileId": "ncsc-check",
+                "version": "1.0.0",
+                "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+              },
+              {
+                "profileId": "nist-sp-800-115",
+                "version": "1.0.0",
+                "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "659812440",
+              "sha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_kestrel_001_gemini"
+            },
+            "attestedAt": "2026-11-12T05:00:00.000Z"
+          },
+          "payloadSha256": "sha256:6b6e3779aec9aa94b011806cde07e9c1d46dbafab7707002e36c862fdebb620d",
+          "signature": "MpOGZort_UqyDfyw_d6Go4gd-a6TmC86NkCto3CnTGBDqTbTvwjnFaiAEuXLRmI1yYstmq7AY_Kjvbtck1u5BA"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_kestrel_001",
+            "companySlug": "kestrel-gov",
+            "repositoryId": "659812440",
+            "commitSha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 879,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 3,
+              "info": 4
+            },
+            "domainCoverageScore": 95,
+            "tokenUsage": {
+              "inputTokens": 164000,
+              "outputTokens": 11800,
+              "totalTokens": 175800
+            },
+            "profiles": [
+              {
+                "profileId": "fedramp-3pao",
+                "version": "1.0.0",
+                "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+              },
+              {
+                "profileId": "ncsc-check",
+                "version": "1.0.0",
+                "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+              },
+              {
+                "profileId": "nist-sp-800-115",
+                "version": "1.0.0",
+                "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "659812440",
+              "sha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_kestrel_001_opus"
+            },
+            "attestedAt": "2026-11-12T05:00:00.000Z"
+          },
+          "payloadSha256": "sha256:4844eb48011872a989f0e27ca754b4817c274787ca27e9d96807b7580f754b72",
+          "signature": "3CFgBaNenqodqFrIuqcye4tReeyEuVuO65rvQa2nI1LH32gRZfKqxYgjwTzF-i9StrzgLs2haNjkoqIaY0vXDA"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_kestrel_001",
+            "companySlug": "kestrel-gov",
+            "repositoryId": "659812440",
+            "commitSha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 865,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 3,
+              "low": 2,
+              "info": 3
+            },
+            "domainCoverageScore": 94,
+            "tokenUsage": {
+              "inputTokens": 164000,
+              "outputTokens": 10400,
+              "totalTokens": 174400
+            },
+            "profiles": [
+              {
+                "profileId": "fedramp-3pao",
+                "version": "1.0.0",
+                "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+              },
+              {
+                "profileId": "ncsc-check",
+                "version": "1.0.0",
+                "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+              },
+              {
+                "profileId": "nist-sp-800-115",
+                "version": "1.0.0",
+                "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "659812440",
+              "sha": "1b5c8d2e9f043a67b8c1d4e7f0a3b6c9d2e56011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_kestrel_001_astra"
+            },
+            "attestedAt": "2026-11-12T05:00:00.000Z"
+          },
+          "payloadSha256": "sha256:f24b0ec3cb18fd977eb2eaae5fb2d9194aeb58837dcb0abbfaaa173be47b9a39",
+          "signature": "o14X1Au5VEXPr3PErxVyzKEbtkaCjh3Rqizu5P-EhIcxoDLeZL9kBsKbF1UWYbPo6RdQBkrgk3SVZl4EeH7IAg"
+        }
+      ]
+    },
+    {
+      "runId": "run_kestrel_002",
+      "commitSha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-12-26T04:15:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 319,
+        "totalBytesAnalyzed": 1378000
+      },
+      "profiles": [
+        "fedramp-3pao",
+        "ncsc-check",
+        "nist-sp-800-115",
+        "nis2",
+        "iso-27001"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_kestrel_002",
+            "companySlug": "kestrel-gov",
+            "repositoryId": "659812440",
+            "commitSha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 911,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 2,
+              "info": 2
+            },
+            "domainCoverageScore": 97,
+            "tokenUsage": {
+              "inputTokens": 171000,
+              "outputTokens": 11300,
+              "totalTokens": 182300
+            },
+            "profiles": [
+              {
+                "profileId": "fedramp-3pao",
+                "version": "1.0.0",
+                "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+              },
+              {
+                "profileId": "ncsc-check",
+                "version": "1.0.0",
+                "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+              },
+              {
+                "profileId": "nist-sp-800-115",
+                "version": "1.0.0",
+                "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "659812440",
+              "sha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_kestrel_002_gemini"
+            },
+            "attestedAt": "2026-12-26T04:15:00.000Z"
+          },
+          "payloadSha256": "sha256:e4f6fa192861c7e7808036fb6f38cb52ddf676ee2f42e7a210ee19eb7c2b65f0",
+          "signature": "8EHUynUmN-KoeOgz_qV1_nhYSOTiWi177nxYw4rTwWVhy5G-XKS-OUlLW6X-r50kwboidsZspeMCnwy29XxSBA"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_kestrel_002",
+            "companySlug": "kestrel-gov",
+            "repositoryId": "659812440",
+            "commitSha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 904,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 3,
+              "info": 3
+            },
+            "domainCoverageScore": 96,
+            "tokenUsage": {
+              "inputTokens": 171000,
+              "outputTokens": 12100,
+              "totalTokens": 183100
+            },
+            "profiles": [
+              {
+                "profileId": "fedramp-3pao",
+                "version": "1.0.0",
+                "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+              },
+              {
+                "profileId": "ncsc-check",
+                "version": "1.0.0",
+                "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+              },
+              {
+                "profileId": "nist-sp-800-115",
+                "version": "1.0.0",
+                "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "659812440",
+              "sha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_kestrel_002_opus"
+            },
+            "attestedAt": "2026-12-26T04:15:00.000Z"
+          },
+          "payloadSha256": "sha256:aa88350ca7ffa5f205ec1d2d8a87e106da8fc0ffab2772416801c12032a39f4d",
+          "signature": "MTDDs1baojkiFOj7OqeT3L0eem8Dxd4ZG0wa4UntEq_RMuoB5OOLPKFaMWKJXJJ2uLO5ffL75zUQvUHAnuvWCQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_kestrel_002",
+            "companySlug": "kestrel-gov",
+            "repositoryId": "659812440",
+            "commitSha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 895,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 1,
+              "info": 2
+            },
+            "domainCoverageScore": 96,
+            "tokenUsage": {
+              "inputTokens": 171000,
+              "outputTokens": 10900,
+              "totalTokens": 181900
+            },
+            "profiles": [
+              {
+                "profileId": "fedramp-3pao",
+                "version": "1.0.0",
+                "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+              },
+              {
+                "profileId": "ncsc-check",
+                "version": "1.0.0",
+                "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+              },
+              {
+                "profileId": "nist-sp-800-115",
+                "version": "1.0.0",
+                "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "659812440",
+              "sha": "3d7e0f4a1b265c89d0e3f6a9b2c5d8e1f4a77122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_kestrel_002_astra"
+            },
+            "attestedAt": "2026-12-26T04:15:00.000Z"
+          },
+          "payloadSha256": "sha256:2116432838e7bb50a1f2b53fc87e35461cd962445885cec77e61a80f39506d27",
+          "signature": "YgDb3z3OSMGujVAU1dM7V9Lu_e09eY1yPJr15JVwgKDAgMb00QHonvkBaVua4udwDo_f84jQG5DPOpleak5uBw"
+        }
+      ]
+    }
+  ]
+}

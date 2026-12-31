@@ -1,0 +1,412 @@
+{
+  "companySlug": "meridian-health",
+  "companyName": "Meridian Clinical Cloud",
+  "visibility": "public",
+  "latestRunId": "run_meridian_002",
+  "runs": [
+    {
+      "runId": "run_meridian_001",
+      "commitSha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-11-04T19:00:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 265,
+        "totalBytesAnalyzed": 1140000
+      },
+      "profiles": [
+        "hipaa",
+        "soc2-type2",
+        "owasp-asvs"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_meridian_001",
+            "companySlug": "meridian-health",
+            "repositoryId": "512093847",
+            "commitSha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 827,
+            "maxScore": 950,
+            "grade": "B",
+            "severityCounts": {
+              "critical": 0,
+              "high": 1,
+              "medium": 2,
+              "low": 2,
+              "info": 4
+            },
+            "domainCoverageScore": 93,
+            "tokenUsage": {
+              "inputTokens": 138000,
+              "outputTokens": 9500,
+              "totalTokens": 147500
+            },
+            "profiles": [
+              {
+                "profileId": "hipaa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:a6ef2568daf383139be256c5f2dbcf8081467d3ffdbce7bdd615ea5496e3108d"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "512093847",
+              "sha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_meridian_001_gemini"
+            },
+            "attestedAt": "2026-11-04T19:00:00.000Z"
+          },
+          "payloadSha256": "sha256:3e752aaa69efd5b76ee008dbc4c74d589c4eedce28b973d7366b2a2ba3d5d562",
+          "signature": "liWDFPxf46i0qbRANpgmcujbkxh6Fdhkp8b_17J08qOy25l9ePb-nnIev6fWanbXfmCFkUuy8BmX-1XGF_PSDQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_meridian_001",
+            "companySlug": "meridian-health",
+            "repositoryId": "512093847",
+            "commitSha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 799,
+            "maxScore": 950,
+            "grade": "B",
+            "severityCounts": {
+              "critical": 0,
+              "high": 1,
+              "medium": 3,
+              "low": 3,
+              "info": 3
+            },
+            "domainCoverageScore": 91,
+            "tokenUsage": {
+              "inputTokens": 138000,
+              "outputTokens": 10400,
+              "totalTokens": 148400
+            },
+            "profiles": [
+              {
+                "profileId": "hipaa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:a6ef2568daf383139be256c5f2dbcf8081467d3ffdbce7bdd615ea5496e3108d"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "512093847",
+              "sha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_meridian_001_opus"
+            },
+            "attestedAt": "2026-11-04T19:00:00.000Z"
+          },
+          "payloadSha256": "sha256:6fbc5b87b2e30a938d70ad7845475bb66b157e9e726a9b39643f240859738404",
+          "signature": "uH8M4fpk-CQe67YHTEaMWXpvZSXBlx7FU_kys1prX-V1oCZ4zDdzCyqft6rpuFWHMnwxGWF_zdgZnYl-QlM6CQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_meridian_001",
+            "companySlug": "meridian-health",
+            "repositoryId": "512093847",
+            "commitSha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 820,
+            "maxScore": 950,
+            "grade": "B",
+            "severityCounts": {
+              "critical": 0,
+              "high": 1,
+              "medium": 2,
+              "low": 3,
+              "info": 2
+            },
+            "domainCoverageScore": 92,
+            "tokenUsage": {
+              "inputTokens": 138000,
+              "outputTokens": 9100,
+              "totalTokens": 147100
+            },
+            "profiles": [
+              {
+                "profileId": "hipaa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:a6ef2568daf383139be256c5f2dbcf8081467d3ffdbce7bdd615ea5496e3108d"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "512093847",
+              "sha": "6a1b4c7d0e3f2a5b8c1d4e7f0a3b6c9d2e5f8011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_meridian_001_astra"
+            },
+            "attestedAt": "2026-11-04T19:00:00.000Z"
+          },
+          "payloadSha256": "sha256:a3c2c689a1a338465376e1b464c4206eb66ef4758af8c63bb62cd3e19e28fa01",
+          "signature": "biV4w7MUyDRJg-PO0E1CxzEtW4Pqyrj218LuJuDqDo1_NwHPw-6VZLAGS0oobIXEx6In7OBzoeZ4mPAas_TQDw"
+        }
+      ]
+    },
+    {
+      "runId": "run_meridian_002",
+      "commitSha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-12-19T21:30:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 278,
+        "totalBytesAnalyzed": 1196000
+      },
+      "profiles": [
+        "hipaa",
+        "soc2-type2",
+        "iso-27001",
+        "owasp-asvs"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_meridian_002",
+            "companySlug": "meridian-health",
+            "repositoryId": "512093847",
+            "commitSha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 881,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 3,
+              "info": 3
+            },
+            "domainCoverageScore": 95,
+            "tokenUsage": {
+              "inputTokens": 145000,
+              "outputTokens": 9900,
+              "totalTokens": 154900
+            },
+            "profiles": [
+              {
+                "profileId": "hipaa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:a6ef2568daf383139be256c5f2dbcf8081467d3ffdbce7bdd615ea5496e3108d"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "512093847",
+              "sha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_meridian_002_gemini"
+            },
+            "attestedAt": "2026-12-19T21:30:00.000Z"
+          },
+          "payloadSha256": "sha256:558ec2ef229116905219464060059a97d44c872ba37db64c9971fed5707ca8e3",
+          "signature": "ds58Ly8U-gZkcxFOpmiHPYxbldkcu7oo5006c-icxeNZlDWrCFDyKoqr9JJMfBwmYJf4Y_GwC34t2ng5IXsZAQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_meridian_002",
+            "companySlug": "meridian-health",
+            "repositoryId": "512093847",
+            "commitSha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 857,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 3,
+              "low": 3,
+              "info": 4
+            },
+            "domainCoverageScore": 94,
+            "tokenUsage": {
+              "inputTokens": 145000,
+              "outputTokens": 10700,
+              "totalTokens": 155700
+            },
+            "profiles": [
+              {
+                "profileId": "hipaa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:a6ef2568daf383139be256c5f2dbcf8081467d3ffdbce7bdd615ea5496e3108d"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "512093847",
+              "sha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_meridian_002_opus"
+            },
+            "attestedAt": "2026-12-19T21:30:00.000Z"
+          },
+          "payloadSha256": "sha256:d123201ee0046fce010568fb526122b16fbcc49763acce51551c2f5756f52d90",
+          "signature": "Z5ngyXmXGJBetxVVCsvHXTcHjRj_omObZ4Duv0C4tWJlodc0IdXjnFkI0R_bO5C0na4Q4i67eMlJR3_ud6CcCg"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_meridian_002",
+            "companySlug": "meridian-health",
+            "repositoryId": "512093847",
+            "commitSha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 873,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 4,
+              "info": 2
+            },
+            "domainCoverageScore": 95,
+            "tokenUsage": {
+              "inputTokens": 145000,
+              "outputTokens": 9400,
+              "totalTokens": 154400
+            },
+            "profiles": [
+              {
+                "profileId": "hipaa",
+                "version": "1.0.0",
+                "promptDigest": "sha256:a6ef2568daf383139be256c5f2dbcf8081467d3ffdbce7bdd615ea5496e3108d"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "512093847",
+              "sha": "9d4e7f0a3b6c5d8e1f4a7b0c3d6e9f2a5b8c9122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_meridian_002_astra"
+            },
+            "attestedAt": "2026-12-19T21:30:00.000Z"
+          },
+          "payloadSha256": "sha256:7d8becff3883051c0dbbf46b03a98a15df727d236cb88193f19d1a9f9846a0c3",
+          "signature": "hj8r3FatUB7TY8gb3UKEH3AckiVicHfBH7VgC8l_D8yP0fe2soChvxfu7wjngQ7p3i_faIcm7ihtKEjqJcBmAg"
+        }
+      ]
+    }
+  ]
+}

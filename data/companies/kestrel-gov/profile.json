@@ -1,0 +1,18 @@
+{
+  "slug": "kestrel-gov",
+  "name": "Kestrel Sovereign GovCloud",
+  "tagline": "Zero-Trust Citizen Digital Services & Regulated Public-Sector Platform",
+  "description": "Hardened public-sector application fabric designed for federal and parliamentary agencies with FIPS-compliant cryptography, strict boundary isolation, and continuous NIST/NCSC assurance.",
+  "industry": "GovTech & Public Sector Cloud",
+  "headquarters": "Canberra, Australia",
+  "website": "https://kestrelgov.example.com",
+  "securityContactEmail": "security@kestrelgov.example.com",
+  "securityPolicyUrl": "https://kestrelgov.example.com/security",
+  "githubOrgUrl": "https://github.com/kestrelgov-example",
+  "trustCenterLinks": [
+    {
+      "label": "Compliance & Controls",
+      "url": "https://kestrelgov.example.com/controls"
+    }
+  ]
+}

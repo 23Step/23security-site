@@ -1,0 +1,428 @@
+{
+  "companySlug": "23vault",
+  "companyName": "23Vault",
+  "visibility": "public",
+  "latestRunId": "run_23vault_002",
+  "runs": [
+    {
+      "runId": "run_23vault_001",
+      "commitSha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-10-18T02:30:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 198,
+        "totalBytesAnalyzed": 892000
+      },
+      "profiles": [
+        "crest",
+        "iso-27001",
+        "owasp-asvs"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_23vault_001",
+            "companySlug": "23vault",
+            "repositoryId": "884120987",
+            "commitSha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 879,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 3,
+              "info": 4
+            },
+            "domainCoverageScore": 94,
+            "tokenUsage": {
+              "inputTokens": 112000,
+              "outputTokens": 8100,
+              "totalTokens": 120100
+            },
+            "profiles": [
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "884120987",
+              "sha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_23vault_001_gemini"
+            },
+            "attestedAt": "2026-10-18T02:30:00.000Z"
+          },
+          "payloadSha256": "sha256:2dd35215bf7f1c62511ecb94f288247d89b0afde700a765ddbd337ce7b3491e8",
+          "signature": "vkDefHDsI17IL-iTSE-d0MFFfkncbcjx6nV_uk9WIBoAht9mV4fZGdAYqOsLp8Fl9Nr9ajtWSSvfBCBgIj5bCQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_23vault_001",
+            "companySlug": "23vault",
+            "repositoryId": "884120987",
+            "commitSha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 904,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 3,
+              "info": 3
+            },
+            "domainCoverageScore": 96,
+            "tokenUsage": {
+              "inputTokens": 112000,
+              "outputTokens": 8900,
+              "totalTokens": 120900
+            },
+            "profiles": [
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "884120987",
+              "sha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_23vault_001_opus"
+            },
+            "attestedAt": "2026-10-18T02:30:00.000Z"
+          },
+          "payloadSha256": "sha256:3a2b2b5c85a4c150fdd319743746b459f1226384e0782a4c31cccd1e95d7d87f",
+          "signature": "CGxXhrccfSuK8skVMsVwuNXxJxFudL3-B0zHBscjcWv9dL5WeFlxIKOlvoX1ugmqGUpEnvi7ztSiEp8kJZy7CQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_23vault_001",
+            "companySlug": "23vault",
+            "repositoryId": "884120987",
+            "commitSha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 872,
+            "maxScore": 950,
+            "grade": "A",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 4,
+              "info": 5
+            },
+            "domainCoverageScore": 93,
+            "tokenUsage": {
+              "inputTokens": 112000,
+              "outputTokens": 7900,
+              "totalTokens": 119900
+            },
+            "profiles": [
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "884120987",
+              "sha": "2a91e4c8b7f031d5a6e842c9b0f1d3e5a7c92011",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_23vault_001_astra"
+            },
+            "attestedAt": "2026-10-18T02:30:00.000Z"
+          },
+          "payloadSha256": "sha256:37f42f5158eaf47f19f0c8c26bb7ef3bf0515869275e54b65ba7215ba44bbb95",
+          "signature": "qct2uG3e0UCTQozJw4TkyYP927wgxAo98R04XOC0lKIcGWR4PttfleZNwbB5YAyxxouDWTnubRj7VQ5IvCNvAQ"
+        }
+      ]
+    },
+    {
+      "runId": "run_23vault_002",
+      "commitSha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+      "actionVersion": "v1.0.0",
+      "attestedAt": "2026-12-27T11:20:00.000Z",
+      "scopeStats": {
+        "filesAnalyzed": 224,
+        "totalBytesAnalyzed": 1012000
+      },
+      "profiles": [
+        "crest",
+        "soc2-type2",
+        "iso-27001",
+        "owasp-asvs",
+        "nis2"
+      ],
+      "bundles": [
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_23vault_002",
+            "companySlug": "23vault",
+            "repositoryId": "884120987",
+            "commitSha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Gemini",
+            "modelId": "gemini-neon xhard",
+            "score": 919,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 1,
+              "info": 2
+            },
+            "domainCoverageScore": 98,
+            "tokenUsage": {
+              "inputTokens": 128000,
+              "outputTokens": 9400,
+              "totalTokens": 137400
+            },
+            "profiles": [
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "884120987",
+              "sha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_23vault_002_gemini"
+            },
+            "attestedAt": "2026-12-27T11:20:00.000Z"
+          },
+          "payloadSha256": "sha256:199ecd65c3c38225ce9cdf60ad79e6a4d1b5b57968bcf743b6e898a03d3a5719",
+          "signature": "g8oUrpJE_myN2wf9EzaEYZQy8tP3AZEzJ4GM6-R69J2JXHwh82V9fcgk_lvuA3q2rDVKA2SfTz_2o_w-YZTHDQ"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_23vault_002",
+            "companySlug": "23vault",
+            "repositoryId": "884120987",
+            "commitSha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Opus",
+            "modelId": "opus 5.6 max",
+            "score": 934,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 2,
+              "info": 2
+            },
+            "domainCoverageScore": 99,
+            "tokenUsage": {
+              "inputTokens": 128000,
+              "outputTokens": 10200,
+              "totalTokens": 138200
+            },
+            "profiles": [
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "884120987",
+              "sha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_23vault_002_opus"
+            },
+            "attestedAt": "2026-12-27T11:20:00.000Z"
+          },
+          "payloadSha256": "sha256:7f6bb2a19e009f33165bc5da82f003a2d5fddc229e83df3a8054c296144adff9",
+          "signature": "38UMp415otiYx833lWXzz5kwf1OQL8hinHCxdSrnkS7RHbMvFGzAdOoAAxbVF_VRxfx_HOalYsWZv-qXjODAAw"
+        },
+        {
+          "bundleVersion": "23sec.signed-bundle.v1",
+          "kid": "23sec-ed25519-2026-v1",
+          "alg": "EdDSA",
+          "payload": {
+            "runId": "run_23vault_002",
+            "companySlug": "23vault",
+            "repositoryId": "884120987",
+            "commitSha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+            "actionVersion": "v1.0.0",
+            "scoreIdentifier": "23Sec-V1.0-Astra",
+            "modelId": "Astra 6.3 max",
+            "score": 911,
+            "maxScore": 950,
+            "grade": "A+",
+            "severityCounts": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 2,
+              "info": 3
+            },
+            "domainCoverageScore": 97,
+            "tokenUsage": {
+              "inputTokens": 128000,
+              "outputTokens": 8900,
+              "totalTokens": 136900
+            },
+            "profiles": [
+              {
+                "profileId": "crest",
+                "version": "1.0.0",
+                "promptDigest": "sha256:6c984e7c44d1dac09c5c54c84df98ba9711cdf80b0b24252639775aafead5956"
+              },
+              {
+                "profileId": "soc2-type2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:53449678dcf29a6bcbb10ea7fbddd70838b05bbf7d07a54096d4e8589f62eaa1"
+              },
+              {
+                "profileId": "iso-27001",
+                "version": "1.0.0",
+                "promptDigest": "sha256:72263ee974f400ff2166df9aef89e390c30ab7d695b32a24edf00bccbe91f9b9"
+              },
+              {
+                "profileId": "owasp-asvs",
+                "version": "1.0.0",
+                "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+              },
+              {
+                "profileId": "nis2",
+                "version": "1.0.0",
+                "promptDigest": "sha256:3cba7f5e7a9efca9e43335fa35c41ef2db6d523cf1aba8f6255557aef05d661f"
+              }
+            ],
+            "oidc": {
+              "issuer": "https://token.actions.githubusercontent.com",
+              "repositoryId": "884120987",
+              "sha": "5c14d7f9e2a840b6c3d915e7a2f4b8c6d0e13122",
+              "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+              "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+              "runnerEnvironment": "github-hosted",
+              "jti": "jti_run_23vault_002_astra"
+            },
+            "attestedAt": "2026-12-27T11:20:00.000Z"
+          },
+          "payloadSha256": "sha256:998d65d3a80141ea70f135e52c9b94f248423fba02820cd47ab6193bff265da6",
+          "signature": "qbCQAY9PvbHJmK3MPber4o1E1B3wAJzqmrRdSSqQZG8r2y37coptwQHEdQ84Qeoe-Ud65A0OD8gsvIA3oJyvCA"
+        }
+      ]
+    }
+  ]
+}

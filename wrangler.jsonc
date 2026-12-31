@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "23security-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "routes": [
+    { "pattern": "23security.com.au", "custom_domain": true },
+    { "pattern": "www.23security.com.au", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/badges/*", "/invite/*", "/.well-known/*"]
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://23security.com.au",
+    "PLATFORM_API_ORIGIN": "https://api.23security.com.au",
+    "ACTIONS_REPO_URL": "https://github.com/23Step/23security-actions",
+    "SITE_REPO_URL": "https://github.com/23Step/23security-site"
+  }
+  // Secrets (set via `wrangler secret put`):
+  // - INVITE_SIGNING_SECRET       (Shared HMAC secret or platform delegation token for Invite-Only edge verification)
+  // - PASS23_IDENTITY_SECRET_KEY  (Optional 23Pass viewer auth verification)
+}

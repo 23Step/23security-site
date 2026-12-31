@@ -1,0 +1,39 @@
+{
+  "name": "23security-site",
+  "version": "1.0.0",
+  "description": "23Security.com.au — Public Static Trust Center, Multi-Model Leaderboard, Client-Side Cryptographic Verifier, Edge Invite Gate, and Gated Company Profile PR Repository",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "npm run build && wrangler dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "seed:attestations": "tsx scripts/seed-attestations.ts",
+    "gate:validate": "tsx scripts/validate-profile-pr.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

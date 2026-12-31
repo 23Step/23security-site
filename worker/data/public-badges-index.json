@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "23pass",
+    "name": "23Pass Pty Ltd",
+    "scores": [
+      {
+        "scoreIdentifier": "23Sec-V1.0-Gemini",
+        "score": 934,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Opus",
+        "score": 919,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Astra",
+        "score": 927,
+        "grade": "A+"
+      }
+    ]
+  },
+  {
+    "slug": "23vault",
+    "name": "23Vault",
+    "scores": [
+      {
+        "scoreIdentifier": "23Sec-V1.0-Gemini",
+        "score": 919,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Opus",
+        "score": 934,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Astra",
+        "score": 911,
+        "grade": "A+"
+      }
+    ]
+  },
+  {
+    "slug": "aegis-pay",
+    "name": "AegisPay Financial",
+    "scores": [
+      {
+        "scoreIdentifier": "23Sec-V1.0-Gemini",
+        "score": 879,
+        "grade": "A"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Opus",
+        "score": 902,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Astra",
+        "score": 934,
+        "grade": "A+"
+      }
+    ]
+  },
+  {
+    "slug": "kestrel-gov",
+    "name": "Kestrel Sovereign GovCloud",
+    "scores": [
+      {
+        "scoreIdentifier": "23Sec-V1.0-Gemini",
+        "score": 911,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Opus",
+        "score": 904,
+        "grade": "A+"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Astra",
+        "score": 895,
+        "grade": "A"
+      }
+    ]
+  },
+  {
+    "slug": "meridian-health",
+    "name": "Meridian Clinical Cloud",
+    "scores": [
+      {
+        "scoreIdentifier": "23Sec-V1.0-Gemini",
+        "score": 881,
+        "grade": "A"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Opus",
+        "score": 857,
+        "grade": "A"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Astra",
+        "score": 873,
+        "grade": "A"
+      }
+    ]
+  },
+  {
+    "slug": "solaris-agents",
+    "name": "Solaris Agentic Systems",
+    "scores": [
+      {
+        "scoreIdentifier": "23Sec-V1.0-Gemini",
+        "score": 841,
+        "grade": "A"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Opus",
+        "score": 811,
+        "grade": "B"
+      },
+      {
+        "scoreIdentifier": "23Sec-V1.0-Astra",
+        "score": 859,
+        "grade": "A"
+      }
+    ]
+  }
+]

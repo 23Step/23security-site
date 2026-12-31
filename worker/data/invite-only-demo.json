@@ -1,0 +1,251 @@
+{
+  "meridian-defense": {
+    "profile": {
+      "slug": "meridian-defense",
+      "name": "Meridian Sovereign Defense",
+      "tagline": "Invite-Only Defense & Critical Infrastructure Telemetry Platform",
+      "description": "Restricted defense supply-chain security platform operating in Invite-Only mode. Cryptographic 23Sec attestations are strictly scoped to invited buyers, auditors, and sovereign procurement teams.",
+      "industry": "Defense & Critical Infrastructure",
+      "headquarters": "Canberra, Australia",
+      "website": "https://meridiandefense.example.com",
+      "securityContactEmail": "clearance-sec@meridiandefense.example.com",
+      "securityPolicyUrl": "https://meridiandefense.example.com/security",
+      "githubOrgUrl": "https://github.com/meridian-defense-example",
+      "trustCenterLinks": []
+    },
+    "attestations": {
+      "companySlug": "meridian-defense",
+      "companyName": "Meridian Sovereign Defense",
+      "visibility": "invite_only",
+      "latestRunId": "run_mdef_001",
+      "runs": [
+        {
+          "runId": "run_mdef_001",
+          "commitSha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+          "actionVersion": "v1.0.0",
+          "attestedAt": "2026-12-30T01:00:00.000Z",
+          "scopeStats": {
+            "filesAnalyzed": 392,
+            "totalBytesAnalyzed": 1710000
+          },
+          "profiles": [
+            "fedramp-3pao",
+            "ncsc-check",
+            "nist-sp-800-115",
+            "tiber-eu",
+            "owasp-asvs"
+          ],
+          "bundles": [
+            {
+              "bundleVersion": "23sec.signed-bundle.v1",
+              "kid": "23sec-ed25519-2026-v1",
+              "alg": "EdDSA",
+              "payload": {
+                "runId": "run_mdef_001",
+                "companySlug": "meridian-defense",
+                "repositoryId": "900112233",
+                "commitSha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+                "actionVersion": "v1.0.0",
+                "scoreIdentifier": "23Sec-V1.0-Gemini",
+                "modelId": "gemini-neon xhard",
+                "score": 918,
+                "maxScore": 950,
+                "grade": "A+",
+                "severityCounts": {
+                  "critical": 0,
+                  "high": 0,
+                  "medium": 1,
+                  "low": 1,
+                  "info": 2
+                },
+                "domainCoverageScore": 98,
+                "tokenUsage": {
+                  "inputTokens": 204000,
+                  "outputTokens": 13800,
+                  "totalTokens": 217800
+                },
+                "profiles": [
+                  {
+                    "profileId": "fedramp-3pao",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+                  },
+                  {
+                    "profileId": "ncsc-check",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+                  },
+                  {
+                    "profileId": "nist-sp-800-115",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+                  },
+                  {
+                    "profileId": "tiber-eu",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+                  },
+                  {
+                    "profileId": "owasp-asvs",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+                  }
+                ],
+                "oidc": {
+                  "issuer": "https://token.actions.githubusercontent.com",
+                  "repositoryId": "900112233",
+                  "sha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+                  "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+                  "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+                  "runnerEnvironment": "github-hosted",
+                  "jti": "jti_run_mdef_001_gemini"
+                },
+                "attestedAt": "2026-12-30T01:00:00.000Z"
+              },
+              "payloadSha256": "sha256:1f928109551474d7ada45b54b24ce36660cef9bdc42fe63a3779a1cad4f4c033",
+              "signature": "9vJWw5oGHJIjN_HbsVzmEluBrqZUBS3ljQBCLizD66ywyF5PTzXZO9RJzqcjHfKwFiG3VKPHkNxud-_MlQ-PAw"
+            },
+            {
+              "bundleVersion": "23sec.signed-bundle.v1",
+              "kid": "23sec-ed25519-2026-v1",
+              "alg": "EdDSA",
+              "payload": {
+                "runId": "run_mdef_001",
+                "companySlug": "meridian-defense",
+                "repositoryId": "900112233",
+                "commitSha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+                "actionVersion": "v1.0.0",
+                "scoreIdentifier": "23Sec-V1.0-Opus",
+                "modelId": "opus 5.6 max",
+                "score": 910,
+                "maxScore": 950,
+                "grade": "A+",
+                "severityCounts": {
+                  "critical": 0,
+                  "high": 0,
+                  "medium": 1,
+                  "low": 2,
+                  "info": 2
+                },
+                "domainCoverageScore": 97,
+                "tokenUsage": {
+                  "inputTokens": 204000,
+                  "outputTokens": 14500,
+                  "totalTokens": 218500
+                },
+                "profiles": [
+                  {
+                    "profileId": "fedramp-3pao",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+                  },
+                  {
+                    "profileId": "ncsc-check",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+                  },
+                  {
+                    "profileId": "nist-sp-800-115",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+                  },
+                  {
+                    "profileId": "tiber-eu",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+                  },
+                  {
+                    "profileId": "owasp-asvs",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+                  }
+                ],
+                "oidc": {
+                  "issuer": "https://token.actions.githubusercontent.com",
+                  "repositoryId": "900112233",
+                  "sha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+                  "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+                  "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+                  "runnerEnvironment": "github-hosted",
+                  "jti": "jti_run_mdef_001_opus"
+                },
+                "attestedAt": "2026-12-30T01:00:00.000Z"
+              },
+              "payloadSha256": "sha256:a8281a331eff018f1d4846c06987e614fbf480178651bf48bdd6c0b425af465c",
+              "signature": "ls77ZHRuAD4MrGL97vGlFvgglo0JHQBgsxo5qIZ-TKIG9-twfglhYHLiqkuGFIkW3jCBn3qFUzDzpzQZYt0MCg"
+            },
+            {
+              "bundleVersion": "23sec.signed-bundle.v1",
+              "kid": "23sec-ed25519-2026-v1",
+              "alg": "EdDSA",
+              "payload": {
+                "runId": "run_mdef_001",
+                "companySlug": "meridian-defense",
+                "repositoryId": "900112233",
+                "commitSha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+                "actionVersion": "v1.0.0",
+                "scoreIdentifier": "23Sec-V1.0-Astra",
+                "modelId": "Astra 6.3 max",
+                "score": 934,
+                "maxScore": 950,
+                "grade": "A+",
+                "severityCounts": {
+                  "critical": 0,
+                  "high": 0,
+                  "medium": 0,
+                  "low": 2,
+                  "info": 3
+                },
+                "domainCoverageScore": 99,
+                "tokenUsage": {
+                  "inputTokens": 204000,
+                  "outputTokens": 13200,
+                  "totalTokens": 217200
+                },
+                "profiles": [
+                  {
+                    "profileId": "fedramp-3pao",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:8a502fd65bb344636a9127d14a5a4b50be90378b6150fdcbb049cbba95bb534e"
+                  },
+                  {
+                    "profileId": "ncsc-check",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:ba71b596590073a244ccacc490ee39472763bec5b1d01e36081dd8fe0c99b720"
+                  },
+                  {
+                    "profileId": "nist-sp-800-115",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:480ed106c8513ea5d4173916038ad0e1e57edd741b342a312e50da79dabe6959"
+                  },
+                  {
+                    "profileId": "tiber-eu",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:d4174d7dc1cc0ca3c5550fdcc4459b4bbf5e41469c7d15da61de06f07e38a516"
+                  },
+                  {
+                    "profileId": "owasp-asvs",
+                    "version": "1.0.0",
+                    "promptDigest": "sha256:b9d306a428a7bf2f2497e0e8539c6ced4f4ac275392e2e5931e781c532556511"
+                  }
+                ],
+                "oidc": {
+                  "issuer": "https://token.actions.githubusercontent.com",
+                  "repositoryId": "900112233",
+                  "sha": "f9e8d7c6b5a43210fedcba9876543210abcdef12",
+                  "jobWorkflowRef": "23Step/23security-actions/.github/workflows/23sec-attest.yml@refs/tags/v1.0.0",
+                  "jobWorkflowSha": "71c9a0e4b8d2f6135a9c0e4b8d2f6135a9c0e4b8",
+                  "runnerEnvironment": "github-hosted",
+                  "jti": "jti_run_mdef_001_astra"
+                },
+                "attestedAt": "2026-12-30T01:00:00.000Z"
+              },
+              "payloadSha256": "sha256:92ec674d5d3878dc597132a21fd3b054c4579bb11704677da63ef171e48a2ac7",
+              "signature": "TnzpSsqnHhzAL1mdH390SStG0J2woxyaNvox0fB3-PyVMtH3LmrypLvY2HH7ft5erbfrMb0D8KrDny0d1KNdDg"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

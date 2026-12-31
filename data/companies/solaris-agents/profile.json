@@ -1,0 +1,18 @@
+{
+  "slug": "solaris-agents",
+  "name": "Solaris Agentic Systems",
+  "tagline": "Enterprise MCP Tool Orchestration & Guardrailed AI Workflow Runtime",
+  "description": "Multi-agent enterprise automation engine focused on deterministic tool sandboxing, prompt-injection defense, and zero-exfiltration MCP boundaries.",
+  "industry": "AI Infrastructure & Agentic Security",
+  "headquarters": "Melbourne, Australia",
+  "website": "https://solarisagents.example.com",
+  "securityContactEmail": "security@solarisagents.example.com",
+  "securityPolicyUrl": "https://solarisagents.example.com/security",
+  "githubOrgUrl": "https://github.com/solaris-example",
+  "trustCenterLinks": [
+    {
+      "label": "Agentic Threat Model",
+      "url": "https://solarisagents.example.com/threat-model"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "23pass",
+  "name": "23Pass Pty Ltd",
+  "tagline": "Sovereign Australian Identity & Phishing-Resistant Passkey Federation",
+  "description": "23Pass provides sovereign Australian identity verification, OIDC 1.0 + PKCE S256 enterprise federation, and hardware-bound passkey authentication built for regulated financial, legal, and government workloads.",
+  "industry": "Identity & Access Management",
+  "headquarters": "Sydney, Australia",
+  "website": "https://23pass.com.au",
+  "securityContactEmail": "security@23pass.com.au",
+  "securityPolicyUrl": "https://23pass.com.au/security",
+  "githubOrgUrl": "https://github.com/23Step",
+  "trustCenterLinks": [
+    {
+      "label": "Security Architecture",
+      "url": "https://23pass.com.au/security"
+    },
+    {
+      "label": "Status & Uptime",
+      "url": "https://status.23pass.com.au"
+    }
+  ]
+}

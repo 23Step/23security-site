@@ -1,0 +1,22 @@
+{
+  "slug": "aegis-pay",
+  "name": "AegisPay Financial",
+  "tagline": "Real-Time Cross-Border Settlement Rails & Tokenized Card Infrastructure",
+  "description": "API-first institutional settlement and card issuing platform operating across EU, UK, and APAC corridors with strict CDE isolation and automated threat-led resilience testing.",
+  "industry": "Payments & Financial Infrastructure",
+  "headquarters": "London, United Kingdom",
+  "website": "https://aegispay.example.com",
+  "securityContactEmail": "secops@aegispay.example.com",
+  "securityPolicyUrl": "https://aegispay.example.com/security",
+  "githubOrgUrl": "https://github.com/aegispay-example",
+  "trustCenterLinks": [
+    {
+      "label": "PCI DSS Attestation Scope",
+      "url": "https://aegispay.example.com/pci"
+    },
+    {
+      "label": "DORA Resilience Portal",
+      "url": "https://aegispay.example.com/dora"
+    }
+  ]
+}

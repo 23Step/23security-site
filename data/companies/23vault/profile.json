@@ -1,0 +1,18 @@
+{
+  "slug": "23vault",
+  "name": "23Vault",
+  "tagline": "Sovereign Encrypted Document Vault & Anti-Fraud AU Bank Details Exchange",
+  "description": "Envelope AES-256-GCM encrypted file delivery, watermarked read-only document rooms, and verified Australian BSB/account exchange backed by isolated Sydney cloud infrastructure.",
+  "industry": "Encrypted Data Rooms & LegalTech",
+  "headquarters": "Sydney, Australia",
+  "website": "https://www.23vault.com.au",
+  "securityContactEmail": "security@23vault.com.au",
+  "securityPolicyUrl": "https://www.23vault.com.au/security",
+  "githubOrgUrl": "https://github.com/23Step",
+  "trustCenterLinks": [
+    {
+      "label": "Encryption Whitepaper",
+      "url": "https://www.23vault.com.au/security"
+    }
+  ]
+}
