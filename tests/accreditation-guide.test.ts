@@ -1,19 +1,16 @@
 import { describe, expect, it } from "vitest";
 import profilesCatalogRaw from "../src/data/profiles-catalog.json";
-import publicCompaniesRaw from "../src/data/public-companies.json";
 import {
   ACCREDITATION_GUIDE,
   STACK_LAYERS,
   STARTER_PACKS,
   WIZARD_OPTIONS,
-  buildBuyerExecutiveBriefText,
   computeCombinedStackCoverage,
   recommendAccreditations,
 } from "../src/data/accreditationGuide";
-import type { CompanyRecord, TestingProfileCatalogEntry } from "../src/types";
+import type { TestingProfileCatalogEntry } from "../src/types";
 
 const profilesCatalog = profilesCatalogRaw as TestingProfileCatalogEntry[];
-const publicCompanies = publicCompaniesRaw as CompanyRecord[];
 
 describe("23security-site accreditation guide, starter packs, wizard & stack coverage", () => {
   it("provides complete buyer-facing and 5-layer stack coverage metadata for all 16 profiles", () => {
@@ -133,17 +130,5 @@ describe("23security-site accreditation guide, starter packs, wizard & stack cov
     const empty = computeCombinedStackCoverage([]);
     expect(empty.client.maxIntensity).toBe(0);
     expect(empty.apiAuth.coveredByCount).toBe(0);
-  });
-
-  it("builds a buyer executive summary preserving independent model scores and compliance disclaimer", () => {
-    const sample = publicCompanies[0]!;
-    const brief = buildBuyerExecutiveBriefText(sample);
-
-    expect(brief).toContain(sample.profile.name);
-    expect(brief).toContain("23Sec-V1.0-Gemini");
-    expect(brief).toContain("23Sec-V1.0-Opus");
-    expect(brief).toContain("23Sec-V1.0-Astra");
-    expect(brief).toContain("never averaged or editable");
-    expect(brief).toContain("do not legally replace human-accredited certifications");
   });
 });

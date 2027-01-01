@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { BookOpen, FileCode2, Layers, Lock, Rocket, ShieldCheck, Trophy } from "lucide-react";
+import { FileCode2, Layers, Lock, Rocket, ShieldCheck, Trophy } from "lucide-react";
 import publicCompaniesRaw from "./data/public-companies.json";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { CompanyTrustPage } from "./pages/CompanyTrustPage";
 import { ProfilesPage } from "./pages/ProfilesPage";
 import { StackCoveragePage } from "./pages/StackCoveragePage";
-import { BuyerGuidePage } from "./pages/BuyerGuidePage";
 import { VerifyPage } from "./pages/VerifyPage";
 import { InvitePortalPage } from "./pages/InvitePortalPage";
 import { StartAuditPage } from "./pages/StartAuditPage";
@@ -83,12 +82,6 @@ export function App() {
               <Layers size={14} /> Stack Heatmap
             </button>
             <button
-              className={`nav-btn ${pathname === "/buyer-guide" ? "active" : ""}`}
-              onClick={() => navigate("/buyer-guide")}
-            >
-              <BookOpen size={14} /> Buyer Guide
-            </button>
-            <button
               className={`nav-btn ${pathname === "/verify" ? "active" : ""}`}
               onClick={() => navigate("/verify")}
             >
@@ -130,13 +123,6 @@ export function App() {
             onNavigate={(path) => navigate(path)}
             onOpenProfiles={(pid) => navigate("/profiles", pid)}
           />
-        ) : pathname === "/buyer-guide" ? (
-          <BuyerGuidePage
-            key={`buyer-${search}`}
-            onNavigate={(path) => navigate(path)}
-            onOpenCompany={(slug) => navigate(`/company/${slug}`)}
-            onOpenProfiles={(pid) => navigate("/profiles", pid)}
-          />
         ) : pathname === "/verify" ? (
           <VerifyPage />
         ) : pathname === "/invite" ? (
@@ -175,15 +161,6 @@ export function App() {
               }}
             >
               Stack Heatmap
-            </a>
-            <a
-              href="/buyer-guide"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("/buyer-guide");
-              }}
-            >
-              Buyer Guide
             </a>
             <a href="/start.md" target="_blank" rel="noreferrer">
               AI Instructions (/start.md)

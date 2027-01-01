@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import {
   ArrowDownUp,
-  BookOpen,
   CheckCircle2,
   EyeOff,
   FileCode2,
@@ -134,11 +133,11 @@ export function LeaderboardPage({ onOpenCompany, onNavigate }: LeaderboardPagePr
           <button className="btn" onClick={() => onNavigate("/stack-coverage")}>
             <Layers size={14} color="#38bdf8" /> App-Stack Heatmap
           </button>
-          <button className="btn" onClick={() => onNavigate("/buyer-guide")}>
-            <BookOpen size={14} color="#a78bfa" /> Buyer Guide
-          </button>
           <button className="btn" onClick={() => onNavigate("/profiles")}>
             Inspect 16 Open-Source Prompt Profiles
+          </button>
+          <button className="btn" onClick={() => onNavigate("/verify")}>
+            Verify an Attestation Bundle
           </button>
           <button className="btn" onClick={() => onNavigate("/invite")}>
             <Lock size={14} /> Unlock Invite-Only Trust Page

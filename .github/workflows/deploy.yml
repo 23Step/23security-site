@@ -111,7 +111,6 @@ jobs:
             "https://23security.io/" \
             "https://23security.io/start" \
             "https://23security.io/stack-coverage" \
-            "https://23security.io/buyer-guide" \
             "https://23security.io/llms.txt" \
             "https://23security.io/.well-known/23sec-jwks.json"; do
             echo "Checking ${endpoint}..."

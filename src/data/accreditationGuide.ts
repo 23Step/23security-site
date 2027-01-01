@@ -1,5 +1,5 @@
 import profilesCatalogRaw from "./profiles-catalog.json";
-import type { CompanyRecord, TestingProfileCatalogEntry } from "../types";
+import type { TestingProfileCatalogEntry } from "../types";
 
 export type StackLayerId =
   | "client"
@@ -1001,42 +1001,4 @@ export function computeCombinedStackCoverage(profileIds: readonly string[]): Rec
   }
 
   return result;
-}
-
-export function buildBuyerExecutiveBriefText(company: CompanyRecord): string {
-  const latestRun = company.attestations.runs[company.attestations.runs.length - 1]!;
-  const catalogById = new Map(
-    (profilesCatalogRaw as TestingProfileCatalogEntry[]).map((p) => [p.id, p]),
-  );
-
-  const scoreLines = latestRun.bundles
-    .map(
-      (b) =>
-        `- ${b.payload.scoreIdentifier} (${b.payload.modelId}): ${b.payload.score}/950 (Grade ${b.payload.grade})`,
-    )
-    .join("\n");
-
-  const profileLines = latestRun.profiles
-    .map((pid) => {
-      const cat = catalogById.get(pid);
-      const guide = ACCREDITATION_GUIDE[pid];
-      if (!cat || !guide) return `- ${pid}`;
-      return `- ${cat.name} (${guide.jurisdiction} · ${guide.governingBody}): ${guide.buyerSummary}`;
-    })
-    .join("\n");
-
-  return [
-    `23Security Executive Buyer Summary — ${company.profile.name}`,
-    `Trust Page: https://23security.io/company/${company.profile.slug}`,
-    `Attested Commit: ${latestRun.commitSha} (${latestRun.attestedAt}) · Action ${latestRun.actionVersion}`,
-    "",
-    "Independent Multi-Model 23Sec Scores (never averaged or editable):",
-    scoreLines,
-    "",
-    `Methodology-Aligned Accreditations Tested (${latestRun.profiles.length}):`,
-    profileLines,
-    "",
-    "Verification & Scope Note:",
-    "Executed read-only inside the vendor's official GitHub-hosted runner (zero source code accessed by 23Security) and signed with post-quantum ML-DSA-87. Testing profiles simulate the technical scope and rigor of each standard in source code and do not legally replace human-accredited certifications where mandated by regulators.",
-  ].join("\n");
 }

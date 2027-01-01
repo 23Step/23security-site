@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
-  BookOpen,
   Building2,
   ExternalLink,
   GitPullRequest,
@@ -308,19 +307,6 @@ export function CompanyTrustPage({
                   flexWrap: "wrap",
                 }}
               >
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  onClick={() =>
-                    onNavigate(
-                      isInviteOnlySession
-                        ? `/buyer-guide?profiles=${encodeURIComponent(activeRun.profiles.join(","))}`
-                        : `/buyer-guide?company=${encodeURIComponent(profile.slug)}`,
-                    )
-                  }
-                >
-                  <BookOpen size={12} color="#a78bfa" /> Read Buyer Executive Summary →
-                </button>
                 <button
                   type="button"
                   className="btn btn-sm"

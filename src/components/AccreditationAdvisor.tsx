@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
-  BookOpen,
   Check,
   Compass,
   Layers,
@@ -120,13 +119,6 @@ export function AccreditationAdvisor({
             onClick={() => onNavigate?.(`/stack-coverage?profiles=${profilesParam}`)}
           >
             <Layers size={13} color="#38bdf8" /> View Stack Heatmap <ArrowRight size={12} />
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => onNavigate?.(`/buyer-guide?profiles=${profilesParam}`)}
-          >
-            <BookOpen size={13} color="#a78bfa" /> Buyer Guide <ArrowRight size={12} />
           </button>
         </div>
       </div>

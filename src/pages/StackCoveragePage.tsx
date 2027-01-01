@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   Check,
   FileCode2,
   Layers,
@@ -190,13 +189,6 @@ export function StackCoveragePage({ onNavigate, onOpenProfiles }: StackCoverageP
               onClick={() => onNavigate(`/start?profiles=${profilesQuery}`)}
             >
               <Rocket size={13} /> Run Selected on /start <ArrowRight size={12} />
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => onNavigate(`/buyer-guide?profiles=${profilesQuery}`)}
-            >
-              <BookOpen size={13} /> Buyer Guide for Selected
             </button>
           </div>
         </div>
@@ -520,13 +512,6 @@ export function StackCoveragePage({ onNavigate, onOpenProfiles }: StackCoverageP
               onClick={() => onOpenProfiles(focusedProfile.id)}
             >
               <FileCode2 size={13} /> View OSS Prompt
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => onNavigate(`/buyer-guide?profiles=${encodeURIComponent(focusedProfile.id)}`)}
-            >
-              <BookOpen size={13} /> Open Buyer Guide
             </button>
           </div>
         </div>

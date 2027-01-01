@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Check, Copy, ExternalLink, FileCode2, Info, Layers } from "lucide-react";
+import { Check, Copy, ExternalLink, FileCode2, Info, Layers } from "lucide-react";
 import profilesCatalogRaw from "../data/profiles-catalog.json";
 import { ACCREDITATION_GUIDE } from "../data/accreditationGuide";
 import type { TestingProfileCatalogEntry } from "../types";
@@ -151,22 +151,13 @@ jobs:
             </div>
             <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
               {onNavigate && (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() => onNavigate(`/stack-coverage?profiles=${encodeURIComponent(active.id)}`)}
-                  >
-                    <Layers size={12} color="#38bdf8" /> Stack Heatmap
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() => onNavigate(`/buyer-guide?profiles=${encodeURIComponent(active.id)}`)}
-                  >
-                    <BookOpen size={12} color="#a78bfa" /> Buyer Guide
-                  </button>
-                </>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => onNavigate(`/stack-coverage?profiles=${encodeURIComponent(active.id)}`)}
+                >
+                  <Layers size={12} color="#38bdf8" /> Stack Heatmap
+                </button>
               )}
               <a className="btn btn-sm" href={githubPromptUrl} target="_blank" rel="noreferrer">
                 View on GitHub <ExternalLink size={12} />
