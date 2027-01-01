@@ -12,5 +12,5 @@
     "resolveJsonModule": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "tests/**/*.ts"],
-  "exclude": ["node_modules", "dist", "worker"]
+  "exclude": ["node_modules", "dist", "worker", "scripts/seed-attestations.ts"]
 }
