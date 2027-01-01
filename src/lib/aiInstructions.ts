@@ -255,7 +255,7 @@ ${modelLines}
 ${profileLines}
 
 ## 4. Buy Run Credit (\$100 USD) & Configure BYOK GitHub Secrets
-1. **Authorize a run (zero token rotation):** Purchase 1+ attestation run credit(s) (\$100 USD flat, incl. tax) at **${STRIPE_PAYMENT_LINK_URL}** and enter your GitHub repository (\`owner/repo\`). Your credit is automatically bound to your repository's signed GitHub OIDC identity — **no \`SEC23_RUN_TOKEN\` secret is required** (an optional \`RUN_AUTHORIZATION_TOKEN\` secret is still supported for third-party sponsored runs).
+1. **Buy run credit(s):** Purchase 1+ attestation run credit(s) (\$100 USD flat, incl. tax) at **${STRIPE_PAYMENT_LINK_URL}** and enter your GitHub repository (\`owner/repo\`). Credits are bound directly to your repository's signed GitHub OIDC identity and redeemed automatically when the workflow runs.
 2. **Configure BYOK LLM secrets once:** Check existing secrets via \`gh secret list${ghRepoFlag}\`. Ask the user to set any missing BYOK key directly in GitHub Settings (or interactively via \`gh secret set <NAME>${ghRepoFlag}\` — never ask them to paste raw keys into chat):
 ${secretList.map((s) => `- \`${s}\` — customer BYOK API key (stays strictly inside your GitHub-hosted runner)`).join("\n")}
 

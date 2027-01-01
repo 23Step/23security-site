@@ -286,13 +286,13 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
       <div style={{ marginBottom: 24, display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16 }}>
         <div>
           <div className="hero-eyebrow">
-            <CreditCard size={14} /> Flat $100 USD per Run · Zero Run-Token Rotation · BYOK LLM Secrets
+            <CreditCard size={14} /> Flat $100 USD per Run · GitHub OIDC Repo Credits · BYOK LLM Secrets
           </div>
           <h1 style={{ margin: "0 0 8px", fontSize: 30, letterSpacing: "-0.025em" }}>
             End-to-End Zero-Code Attestation Workflow
           </h1>
           <p style={{ margin: 0, color: "var(--text-secondary)", maxWidth: 760, fontSize: 14.5, lineHeight: 1.55 }}>
-            Pay flat $100 USD per run credit via Stripe, bind it automatically to your repository's GitHub OIDC identity (no run token secret to copy or rotate), and execute the pinned reusable workflow inside your own official GitHub-hosted runner.
+            Pay flat $100 USD per run credit via Stripe, bind it automatically to your repository's GitHub OIDC identity, and execute the pinned reusable workflow inside your own official GitHub-hosted runner.
           </p>
         </div>
 
@@ -344,8 +344,7 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
                 {paymentStatus.githubRepository ? (
                   <>
                     Added <strong>{paymentStatus.creditsAdded ?? 1}</strong> credit(s) for{" "}
-                    <code className="mono">{paymentStatus.githubRepository}</code> ({paymentStatus.remainingCredits ?? 1} remaining). No{" "}
-                    <code className="mono">SEC23_RUN_TOKEN</code> secret needed — just run your workflow!
+                    <code className="mono">{paymentStatus.githubRepository}</code> ({paymentStatus.remainingCredits ?? 1} remaining). Ready to trigger your GitHub Actions workflow!
                   </>
                 ) : (
                   <>Your OIDC repository credit is ready — trigger your GitHub Actions workflow below.</>
@@ -365,7 +364,7 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
       <div className="principles-strip" style={{ marginTop: 0 }}>
         {[
           [CreditCard, "1. Buy Credit ($100)", "Flat $100 USD Stripe Payment Link binds 1–20 run credits directly to your GitHub repo's OIDC identity."],
-          [Terminal, "2. Run on GitHub-Hosted VM", "Pinned 23security-actions@v1.0.0 runs read-only with BYOK secrets. Zero run-token secrets to rotate."],
+          [Terminal, "2. Run on GitHub-Hosted VM", "Pinned 23security-actions@v1.0.0 runs read-only with your BYOK LLM secrets. Zero source code leaves GitHub."],
           [ShieldCheck, "3. OIDC Verify & Sign", "23Security verifies GitHub OIDC claims, deducts 1 credit, and signs ML-DSA-87 23Sec scores."],
           [GitPullRequest, "4. Private Compliance PR", "Full report lands in your private compliance repo (Read + Merge/Close + Invite Viewers only)."],
           [GitMerge, "5. Merge -> Auto-Publish", "Merging the compliance PR auto-merges sanitized scores into 23Security.io (or Invite-Only)."],
