@@ -16,6 +16,8 @@ import {
   Terminal,
 } from "lucide-react";
 import profilesCatalogRaw from "../data/profiles-catalog.json";
+import { ACCREDITATION_GUIDE } from "../data/accreditationGuide";
+import { AccreditationAdvisor } from "../components/AccreditationAdvisor";
 import { InfoTip, Tooltip } from "../components/Tooltip";
 import {
   STRIPE_PAYMENT_LINK_URL,
@@ -111,7 +113,11 @@ function readInitialConfigFromUrl() {
   return { companySlug, profiles, models, visibility, require23Pass, format };
 }
 
-export function StartAuditPage() {
+interface StartAuditPageProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
   const initial = useMemo(() => readInitialConfigFromUrl(), []);
   const [companySlug, setCompanySlug] = useState(initial.companySlug);
   const [selectedProfiles, setSelectedProfiles] = useState<string[]>(initial.profiles);
@@ -376,6 +382,16 @@ export function StartAuditPage() {
         })}
       </div>
 
+      {/* Accreditation Advisor: Starter Packs (Option 8) + 3-Question Selector Wizard (Option 7) */}
+      <AccreditationAdvisor
+        selectedProfiles={selectedProfiles}
+        onApplyProfiles={(ids) => {
+          if (ids.length > 0) setSelectedProfiles(ids);
+        }}
+        onToggleProfile={toggleProfile}
+        onNavigate={onNavigate}
+      />
+
       {/* Interactive Configurator + Workflow YAML */}
       <div className="two-col" style={{ alignItems: "start", marginBottom: 20 }}>
         <div className="card" style={{ display: "grid", gap: 16 }}>
@@ -616,20 +632,21 @@ export function StartAuditPage() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {profilesCatalog.map((p) => {
                 const active = selectedProfiles.includes(p.id);
+                const guide = ACCREDITATION_GUIDE[p.id];
                 return (
                   <Tooltip
                     key={p.id}
                     align="left"
-                    maxWidth={290}
+                    maxWidth={305}
                     content={
                       <>
                         <span className="tip-title">
                           {p.name} · v{p.version} ({p.rigorWeight}× rigor)
                         </span>
                         <span style={{ color: "#94a3b8", display: "block", marginBottom: 3 }}>
-                          {p.category}
+                          {guide ? `${guide.jurisdiction} · ${guide.governingBody}` : p.category}
                         </span>
-                        {p.focusArea}
+                        {guide?.shortSubtitle ?? p.focusArea}
                         <span className="tip-meta">
                           {p.promptDigest.slice(0, 26)}…
                         </span>
