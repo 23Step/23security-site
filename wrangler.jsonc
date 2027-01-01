@@ -26,7 +26,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/badges/*", "/invite/*", "/.well-known/*"]
+    "run_worker_first": ["/api/*", "/badges/*", "/invite/*", "/.well-known/*", "/start.md", "/llms.txt"]
   },
   "vars": {
     "SITE_ORIGIN": "https://23security.io",

@@ -1,5 +1,13 @@
 import badgesIndex from "./data/public-badges-index.json";
 import inviteOnlyDemo from "./data/invite-only-demo.json";
+import profilesCatalog from "../src/data/profiles-catalog.json";
+import {
+  generateDynamicAiInstructions,
+  generateLlmsTxt,
+  type AiInstructionFormat,
+  type ProfileDigestInfo,
+  type VisibilityMode,
+} from "../src/lib/aiInstructions";
 
 interface SiteSecrets {
   INVITE_SIGNING_SECRET?: string;
@@ -104,6 +112,67 @@ export default {
   async fetch(request: Request, env: SiteEnv): Promise<Response> {
     try {
       const url = new URL(request.url);
+
+      // Standard /llms.txt discovery index for AI coding agents & crawlers
+      if (url.pathname === "/llms.txt" && request.method === "GET") {
+        const body = generateLlmsTxt(profilesCatalog as ProfileDigestInfo[]);
+        return withSecurityHeaders(
+          new Response(body, {
+            status: 200,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Cache-Control": "public, max-age=300",
+            },
+          }),
+        );
+      }
+
+      // Dynamic AI setup instructions endpoint: /start.md?company=...&profiles=...&models=...&visibility=...&format=...
+      if (
+        (url.pathname === "/start.md" || url.pathname === "/api/ai-instructions") &&
+        request.method === "GET"
+      ) {
+        const params = url.searchParams;
+        const companySlug = params.get("company") ?? "acme-corp";
+        const repository = params.get("repo") ?? undefined;
+        const profiles = (params.get("profiles") ?? "crest,soc2-type2,owasp-asvs")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const models = (params.get("models") ?? "gemini-neon xhard,opus 5.6 max,Astra 6.3 max")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const visibility: VisibilityMode =
+          params.get("visibility") === "invite_only" ? "invite_only" : "public";
+        const require23Pass = params.get("require_23pass") === "1";
+        const rawFormat = params.get("format");
+        const format: AiInstructionFormat =
+          rawFormat === "agents" || rawFormat === "cursor" ? rawFormat : "prompt";
+
+        const markdown = generateDynamicAiInstructions(
+          {
+            companySlug,
+            repository,
+            profiles,
+            models,
+            visibility,
+            require23Pass,
+            format,
+          },
+          profilesCatalog as ProfileDigestInfo[],
+        );
+
+        return withSecurityHeaders(
+          new Response(markdown, {
+            status: 200,
+            headers: {
+              "Content-Type": "text/markdown; charset=utf-8",
+              "Cache-Control": "public, max-age=60",
+            },
+          }),
+        );
+      }
 
       // Edge-generated SVG Trust Badges for public companies
       const badgeMatch = /^\/badges\/([a-z0-9-]+)\/([a-zA-Z0-9.-]+)\.svg$/.exec(url.pathname);

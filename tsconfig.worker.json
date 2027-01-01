@@ -11,6 +11,6 @@
     "isolatedModules": true,
     "resolveJsonModule": true
   },
-  "include": ["worker/**/*.ts", "worker-configuration.d.ts"],
+  "include": ["worker/**/*.ts", "src/lib/aiInstructions.ts", "worker-configuration.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

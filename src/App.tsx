@@ -119,6 +119,12 @@ export function App() {
             <strong style={{ color: "#e2e8f0" }}>23Security (23Security.io)</strong> — Zero-Code-Access, Cryptographically Verifiable Multi-Model Security Attestation Platform.
           </div>
           <div className="mono" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <a href="/start.md" target="_blank" rel="noreferrer">
+              AI Instructions (/start.md)
+            </a>
+            <a href="/llms.txt" target="_blank" rel="noreferrer">
+              llms.txt
+            </a>
             <a href="/.well-known/23sec-jwks.json" target="_blank" rel="noreferrer">
               JWKS Public Key
             </a>
