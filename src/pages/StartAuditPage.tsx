@@ -538,15 +538,13 @@ export function StartAuditPage() {
               </span>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {profilesCatalog.map((p, idx) => {
+              {profilesCatalog.map((p) => {
                 const active = selectedProfiles.includes(p.id);
-                const colMod = idx % 4;
-                const align = colMod === 0 ? "left" : colMod === 3 ? "right" : "center";
                 return (
                   <Tooltip
                     key={p.id}
-                    align={align}
-                    maxWidth={300}
+                    align="left"
+                    maxWidth={290}
                     content={
                       <>
                         <span className="tip-title">

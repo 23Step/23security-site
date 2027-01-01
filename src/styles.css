@@ -577,25 +577,33 @@ textarea {
 }
 
 .tip-wrap:hover,
-.tip-wrap:focus-within {
+.tip-wrap:has(:focus-visible) {
   z-index: 70;
 }
 
 .tip-wrap:hover > .tip-bubble,
-.tip-wrap:focus-within > .tip-bubble {
+.tip-wrap:has(button:focus-visible) > .tip-bubble,
+.tip-wrap:has(a:focus-visible) > .tip-bubble,
+.tip-wrap:has(input:focus-visible) > .tip-bubble {
   opacity: 1;
   visibility: visible;
 }
 
 .tip-align-center:hover > .tip-bubble,
-.tip-align-center:focus-within > .tip-bubble {
+.tip-align-center:has(button:focus-visible) > .tip-bubble,
+.tip-align-center:has(a:focus-visible) > .tip-bubble,
+.tip-align-center:has(input:focus-visible) > .tip-bubble {
   transform: translateX(-50%) translateY(0);
 }
 
 .tip-align-left:hover > .tip-bubble,
-.tip-align-left:focus-within > .tip-bubble,
+.tip-align-left:has(button:focus-visible) > .tip-bubble,
+.tip-align-left:has(a:focus-visible) > .tip-bubble,
+.tip-align-left:has(input:focus-visible) > .tip-bubble,
 .tip-align-right:hover > .tip-bubble,
-.tip-align-right:focus-within > .tip-bubble {
+.tip-align-right:has(button:focus-visible) > .tip-bubble,
+.tip-align-right:has(a:focus-visible) > .tip-bubble,
+.tip-align-right:has(input:focus-visible) > .tip-bubble {
   transform: translateY(0);
 }
 
