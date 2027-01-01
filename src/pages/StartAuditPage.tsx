@@ -23,7 +23,6 @@ import {
   generateDynamicAiInstructions,
   sanitizeModels,
   sanitizeProfiles,
-  sanitizeRepo,
   sanitizeSlug,
   type AiInstructionFormat,
   type VisibilityMode,
@@ -81,7 +80,6 @@ const FORMAT_TOOLTIPS: Readonly<Record<AiInstructionFormat, { title: string; bod
 function readInitialConfigFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const companySlug = sanitizeSlug(params.get("company"), "acme-corp");
-  const repository = sanitizeRepo(params.get("repo"));
 
   const rawProfiles = (params.get("profiles") ?? "")
     .split(",")
@@ -109,13 +107,12 @@ function readInitialConfigFromUrl() {
   const format: AiInstructionFormat =
     rawFmt === "agents" || rawFmt === "cursor" ? rawFmt : "prompt";
 
-  return { companySlug, repository, profiles, models, visibility, require23Pass, format };
+  return { companySlug, profiles, models, visibility, require23Pass, format };
 }
 
 export function StartAuditPage() {
   const initial = useMemo(() => readInitialConfigFromUrl(), []);
   const [companySlug, setCompanySlug] = useState(initial.companySlug);
-  const [repository, setRepository] = useState(initial.repository);
   const [selectedProfiles, setSelectedProfiles] = useState<string[]>(initial.profiles);
   const [selectedModels, setSelectedModels] = useState<string[]>(initial.models);
   const [visibility, setVisibility] = useState<VisibilityMode>(initial.visibility);
@@ -159,7 +156,6 @@ export function StartAuditPage() {
       generateDynamicAiInstructions(
         {
           companySlug: companySlug || "acme-corp",
-          repository,
           profiles: selectedProfiles,
           models: selectedModels,
           visibility,
@@ -169,7 +165,7 @@ export function StartAuditPage() {
         },
         profilesCatalog,
       ),
-    [companySlug, repository, selectedProfiles, selectedModels, visibility, require23Pass, includeBadges, aiFormat],
+    [companySlug, selectedProfiles, selectedModels, visibility, require23Pass, includeBadges, aiFormat],
   );
 
   const dynamicMdUrl = useMemo(
@@ -177,7 +173,6 @@ export function StartAuditPage() {
       buildDynamicStartMdUrl(
         {
           companySlug: companySlug || "acme-corp",
-          repository,
           profiles: selectedProfiles,
           models: selectedModels,
           visibility,
@@ -186,7 +181,7 @@ export function StartAuditPage() {
         },
         "https://23security.io",
       ),
-    [companySlug, repository, selectedProfiles, selectedModels, visibility, require23Pass, aiFormat],
+    [companySlug, selectedProfiles, selectedModels, visibility, require23Pass, aiFormat],
   );
 
   // Keep /start URL query params synced for easy sharing
@@ -266,82 +261,43 @@ export function StartAuditPage() {
         <div className="card" style={{ display: "grid", gap: 16 }}>
           <h3 style={{ margin: 0, fontSize: 16 }}>Configure Your Attestation & AI Instructions</h3>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div>
-              <div className="field-label">
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-                  Organization Slug
-                  <InfoTip
-                    label="Organization Slug help"
-                    align="left"
-                    content={
-                      <>
-                        <span className="tip-title">Organization Identifier</span>
-                        Lowercase alphanumeric slug (letters, numbers, hyphens) used for your Trust Page URL, private compliance repository, Gated PR path, and dynamic SVG badges.
-                        <span className="tip-meta">23security.io/company/{cleanSlug}</span>
-                      </>
-                    }
-                  />
-                </span>
-              </div>
-              <Tooltip
-                align="left"
-                maxWidth={290}
-                block
-                content={
-                  <>
-                    <span className="tip-title">Maps to your 23Security resources</span>
-                    Compliance repo: <code className="mono">23Step/23sec-compliance-{cleanSlug}</code>
-                    <br />
-                    Gated profile PR: <code className="mono">data/companies/{cleanSlug}/profile.json</code>
-                  </>
-                }
-              >
-                <input
-                  className="input mono"
-                  value={companySlug}
-                  onChange={(e) => setCompanySlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
-                  placeholder="acme-corp"
+          <div>
+            <div className="field-label">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                Organization Slug
+                <InfoTip
+                  label="Organization Slug help"
+                  align="left"
+                  content={
+                    <>
+                      <span className="tip-title">Organization Identifier</span>
+                      Lowercase alphanumeric slug (letters, numbers, hyphens) used for your Trust Page URL, private compliance repository, Gated PR path, and dynamic SVG badges.
+                      <span className="tip-meta">23security.io/company/{cleanSlug}</span>
+                    </>
+                  }
                 />
-              </Tooltip>
+              </span>
             </div>
-
-            <div>
-              <div className="field-label">
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-                  Target GitHub Repo
-                  <InfoTip
-                    label="Target GitHub Repo help"
-                    align="right"
-                    content={
-                      <>
-                        <span className="tip-title">Optional GitHub Repository (owner/repo)</span>
-                        Pre-fills exact <code className="mono">--repo</code> flags on <code className="mono">gh secret set</code> and <code className="mono">gh workflow run</code> commands inside your AI instructions. 23Security never clones or accesses your source code.
-                      </>
-                    }
-                  />
-                </span>
-                <span style={{ color: "var(--text-muted)", fontWeight: 400 }}>optional</span>
-              </div>
-              <Tooltip
-                align="right"
-                maxWidth={290}
-                block
-                content={
-                  <>
-                    <span className="tip-title">Format: owner/repository</span>
-                    Leave blank if running your AI coding agent directly inside the target repository directory.
-                  </>
-                }
-              >
-                <input
-                  className="input mono"
-                  value={repository}
-                  onChange={(e) => setRepository(e.target.value.replace(/[^A-Za-z0-9_./-]/g, ""))}
-                  placeholder="owner/repo"
-                />
-              </Tooltip>
-            </div>
+            <Tooltip
+              align="left"
+              maxWidth={290}
+              block
+              content={
+                <>
+                  <span className="tip-title">Maps to your 23Security resources</span>
+                  Compliance repo: <code className="mono">23Step/23sec-compliance-{cleanSlug}</code>
+                  <br />
+                  Gated profile PR: <code className="mono">data/companies/{cleanSlug}/profile.json</code>
+                </>
+              }
+            >
+              <input
+                className="input mono"
+                value={companySlug}
+                onChange={(e) => setCompanySlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
+                placeholder="acme-corp"
+              />
+            </Tooltip>
           </div>
 
           <div>
