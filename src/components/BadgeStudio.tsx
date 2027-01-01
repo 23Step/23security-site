@@ -34,7 +34,7 @@ export function BadgeStudio({ companySlug, companyName, bundles }: BadgeStudioPr
         <Award size={17} color="#38bdf8" /> Embeddable Cryptographic Trust Badges
       </h3>
       <p style={{ margin: "0 0 16px", fontSize: 12.5, color: "var(--text-secondary)" }}>
-        Drop dynamic SVG badges into your GitHub README, Trust Center, or security portal. Each model score badge links directly back to its verifiable Ed25519 attestation.
+        Drop dynamic SVG badges into your GitHub README, Trust Center, or security portal. Each model score badge links directly back to its verifiable post-quantum ML-DSA-87 attestation.
       </p>
 
       <div style={{ display: "grid", gap: 14 }}>

@@ -366,7 +366,7 @@ export function StartAuditPage() {
                 content={
                   <>
                     <span className="tip-title">Public Leaderboard & Static Trust Page</span>
-                    Lists your organization on the 23Security.io Leaderboard, enables public client-side Ed25519 verification, and activates embeddable SVG Trust Badges.
+                    Lists your organization on the 23Security.io Leaderboard, enables public client-side post-quantum ML-DSA-87 verification, and activates embeddable SVG Trust Badges.
                   </>
                 }
               >

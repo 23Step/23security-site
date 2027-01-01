@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { webcrypto } from "node:crypto";
+import { ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { TESTING_PROFILES, computePromptDigest } from "../../23security-actions/src/profiles.js";
 import { compute23SecScore } from "../../23security-actions/src/scoring.js";
 import { canonicalJson } from "../../23security-actions/src/crypto.js";
@@ -13,8 +14,9 @@ function bytesToHex(buf: ArrayBuffer): string {
     .join("");
 }
 
-function bytesToBase64Url(buf: ArrayBuffer): string {
-  return Buffer.from(buf).toString("base64url");
+function bytesToBase64Url(buf: ArrayBuffer | Uint8Array): string {
+  const arr = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  return Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength).toString("base64url");
 }
 
 interface SeedCompanyConfig {
@@ -382,36 +384,57 @@ const COMPANIES: SeedCompanyConfig[] = [
 
 async function main(): Promise<void> {
   const root = process.cwd();
-  const kid = "23sec-ed25519-2026-v1";
+  let kid = process.env.SEED_KEY_ID || "23sec-mldsa87-2027-v1";
 
-  // Use provided Ed25519 signing keypair when syncing with live platform JWKS, otherwise generate fresh keypair
-  let signingKey: CryptoKey;
-  let pubX: string;
+  // Use provided NIST FIPS 204 ML-DSA-87 RFC 9964 AKP private JWK when syncing with live platform JWKS,
+  // otherwise generate a fresh ML-DSA-87 keypair.
+  let secretKey: Uint8Array;
+  let publicKey: Uint8Array;
   if (process.env.SEED_PRIVATE_KEY_JWK) {
-    const privJwk = JSON.parse(process.env.SEED_PRIVATE_KEY_JWK) as JsonWebKey;
-    signingKey = await subtle.importKey(
-      "jwk",
-      { kty: "OKP", crv: "Ed25519", x: privJwk.x, d: privJwk.d, ext: true },
-      { name: "Ed25519" },
-      false,
-      ["sign"],
-    );
-    pubX = privJwk.x!;
+    const privJwk = JSON.parse(process.env.SEED_PRIVATE_KEY_JWK) as {
+      kty?: string;
+      alg?: string;
+      priv?: string;
+      kid?: string;
+    };
+    if (privJwk.kty !== "AKP" || privJwk.alg !== "ML-DSA-87" || !privJwk.priv) {
+      throw new Error(
+        `SEED_PRIVATE_KEY_JWK must be an RFC 9964 AKP ML-DSA-87 private JWK (received kty=${String(privJwk.kty)}, alg=${String(privJwk.alg)}).`,
+      );
+    }
+    if (privJwk.kid) {
+      kid = privJwk.kid;
+    }
+    const privBytes = new Uint8Array(Buffer.from(privJwk.priv, "base64url"));
+    const seedLen = ml_dsa87.lengths.seed ?? 32;
+    if (privBytes.length === seedLen) {
+      const kp = ml_dsa87.keygen(privBytes);
+      secretKey = kp.secretKey;
+      publicKey = kp.publicKey;
+    } else if (privBytes.length === ml_dsa87.lengths.secretKey) {
+      secretKey = privBytes;
+      publicKey = ml_dsa87.getPublicKey(secretKey);
+    } else {
+      throw new Error(
+        `Invalid ML-DSA-87 priv length: expected ${seedLen}-byte seed or ${ml_dsa87.lengths.secretKey}-byte secret key, got ${privBytes.length}.`,
+      );
+    }
   } else {
-    const kp = (await subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"])) as CryptoKeyPair;
-    signingKey = kp.privateKey;
-    const pubJwk = await subtle.exportKey("jwk", kp.publicKey);
-    pubX = pubJwk.x!;
+    const seed = new Uint8Array(ml_dsa87.lengths.seed ?? 32);
+    webcrypto.getRandomValues(seed);
+    const kp = ml_dsa87.keygen(seed);
+    secretKey = kp.secretKey;
+    publicKey = kp.publicKey;
   }
+
   const jwksDoc = {
     keys: [
       {
-        kty: "OKP" as const,
-        crv: "Ed25519" as const,
-        x: pubX,
+        kty: "AKP" as const,
+        alg: "ML-DSA-87" as const,
+        pub: bytesToBase64Url(publicKey),
         kid,
         use: "sig" as const,
-        alg: "EdDSA" as const,
       },
     ],
   };
@@ -512,15 +535,15 @@ async function main(): Promise<void> {
         const canonical = canonicalJson(payload);
         const payloadBytes = new TextEncoder().encode(canonical);
         const digestHex = bytesToHex(await subtle.digest("SHA-256", payloadBytes));
-        const sigBuf = await subtle.sign("Ed25519", signingKey, payloadBytes);
+        const sigBytes = ml_dsa87.sign(payloadBytes, secretKey);
 
         bundles.push({
           bundleVersion: "23sec.signed-bundle.v1" as const,
           kid,
-          alg: "EdDSA" as const,
+          alg: "ML-DSA-87" as const,
           payload,
           payloadSha256: `sha256:${digestHex}`,
-          signature: bytesToBase64Url(sigBuf),
+          signature: bytesToBase64Url(sigBytes),
         });
       }
 
@@ -619,7 +642,7 @@ async function main(): Promise<void> {
   );
 
   console.log(
-    `Seeded ${publicDirectoryEntries.length} public companies & ${Object.keys(inviteOnlyRecords).length} Invite-Only company with real Ed25519 signatures (kid=${kid}).`,
+    `Seeded ${publicDirectoryEntries.length} public companies & ${Object.keys(inviteOnlyRecords).length} Invite-Only company with NIST FIPS 204 ML-DSA-87 signatures (kid=${kid}).`,
   );
 }
 

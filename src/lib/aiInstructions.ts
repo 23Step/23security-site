@@ -268,7 +268,7 @@ ${secretList.map((s) => `- \`${s}\`${s === "SEC23_RUN_TOKEN" ? " — single-use 
 3. Monitor execution until completion on an official \`github-hosted\` runner.
 4. Inspect the Pull Request automatically opened by 23Security in the private compliance repository \`23Step/23sec-compliance-${slug}\`:
    - Review detailed findings in \`runs/<run_id>/compliance-report.md\` (strictly private; never published).
-   - **Merge** the compliance PR to sign off and auto-publish ONLY the sanitized Ed25519-signed scores to \`https://23security.io\`.
+   - **Merge** the compliance PR to sign off and auto-publish ONLY the sanitized post-quantum ML-DSA-87 signed scores to \`https://23security.io\`.
 
 ## 6. Visibility, Trust Page & Offline Verification
 ${visibilitySection}
@@ -300,8 +300,8 @@ export function generateLlmsTxt(catalog: readonly ProfileDigestInfo[]): string {
 - [Open-Source Prompt Profiles Explorer (16 Profiles)](https://23security.io/profiles)
 - [Standalone Browser Verifier](https://23security.io/verify)
 - [Invite-Only Trust Page Portal](https://23security.io/invite)
-- [Platform JWKS (Ed25519)](https://api.23security.io/.well-known/23sec-jwks.json)
-- [Static Site Mirror JWKS (Ed25519)](https://23security.io/.well-known/23sec-jwks.json)
+- [Platform JWKS (Post-Quantum ML-DSA-87 / RFC 9964 AKP)](https://api.23security.io/.well-known/23sec-jwks.json)
+- [Static Site Mirror JWKS (Post-Quantum ML-DSA-87 / RFC 9964 AKP)](https://23security.io/.well-known/23sec-jwks.json)
 - [Open-Source GitHub Actions Repo](https://github.com/23Step/23security-actions)
 - [Public Static Site & Gated Profile PR Repo](https://github.com/23Step/23security-site)
 

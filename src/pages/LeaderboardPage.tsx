@@ -115,7 +115,7 @@ export function LeaderboardPage({ onOpenCompany, onNavigate }: LeaderboardPagePr
     <div className="container">
       <section className="hero">
         <div className="hero-eyebrow">
-          <ShieldCheck size={14} /> Zero-Code-Access · GitHub OIDC Verified · Ed25519 Signed
+          <ShieldCheck size={14} /> Zero-Code-Access · GitHub OIDC Verified · Post-Quantum ML-DSA-87 Signed
         </div>
         <h1>
           Cryptographically Verifiable Multi-Model Security Attestations

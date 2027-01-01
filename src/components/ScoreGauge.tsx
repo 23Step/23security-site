@@ -37,7 +37,13 @@ export function ScoreGauge({ bundle, verified, onInspectBundle }: ScoreGaugeProp
         </div>
         <span className={`pill ${verified === false ? "pill-danger" : "pill-verified"}`}>
           {verified === false ? <ShieldAlert size={12} /> : <CheckCircle2 size={12} />}
-          {verified === null ? "Verifying..." : verified ? "Ed25519 Verified" : "Tamper Alert"}
+          {verified === null
+            ? "Verifying..."
+            : verified
+              ? bundle.alg === "ML-DSA-87"
+                ? "ML-DSA-87 Verified"
+                : "Legacy Ed25519"
+              : "Tamper Alert"}
         </span>
       </div>
 

@@ -85,10 +85,10 @@ export function VerificationWidget({
             ) : (
               <ShieldAlert size={18} color="#f43f5e" />
             )}
-            Client-Side Cryptographic Attestation Verifier (Web Crypto Ed25519)
+            Client-Side Post-Quantum Attestation Verifier (NIST FIPS 204 ML-DSA-87)
           </h3>
           <div style={{ fontSize: 12.5, color: "var(--text-secondary)", marginTop: 4 }}>
-            Executes live <code className="mono">crypto.subtle.verify("Ed25519")</code> in your browser against 23Security's published JWKS.
+            Executes live <code className="mono">ML-DSA-87</code> (FIPS 204 Category 5) verification in your browser against 23Security's published RFC 9964 AKP JWKS.
           </div>
         </div>
 
@@ -155,9 +155,19 @@ export function VerificationWidget({
 
           <div className="check-list" style={{ marginBottom: 16 }}>
             {[
-              ["Published Ed25519 JWKS Key Found", report.checks.keyFound, activeBundle.kid],
+              [
+                report.isPostQuantum ? "Published RFC 9964 AKP JWKS Key Found" : "Published JWKS Key Found",
+                report.checks.keyFound,
+                activeBundle.kid,
+              ],
               ["Canonical Payload SHA-256 Digest Matches", report.checks.digestMatches, report.computedSha256.slice(0, 28) + "..."],
-              ["Ed25519 Cryptographic Signature Valid", report.checks.ed25519SignatureValid, activeBundle.signature.slice(0, 24) + "..."],
+              [
+                report.isPostQuantum
+                  ? "Post-Quantum ML-DSA-87 Signature Valid"
+                  : `Legacy ${report.algorithm} Signature Valid`,
+                report.checks.signatureValid,
+                activeBundle.signature.slice(0, 24) + "...",
+              ],
               ["GitHub OIDC Runner Environment === github-hosted", report.checks.githubHostedRunner, activeBundle.payload.oidc.runnerEnvironment],
               ["Pinned Unmodified 23Security Workflow Ref/SHA", report.checks.pinnedOfficialWorkflow, activeBundle.payload.oidc.jobWorkflowRef.split("@")[1] ?? ""],
               ["Approved V1.0 Model <-> Score Identifier Binding", report.checks.approvedModelBinding, `${activeBundle.payload.modelId} -> ${activeBundle.payload.scoreIdentifier}`],

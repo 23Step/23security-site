@@ -18,10 +18,12 @@ export interface SeverityCounts {
   info: number;
 }
 
+export type BundleSigningAlg = "ML-DSA-87" | "EdDSA";
+
 export interface SignedAttestationBundle {
   bundleVersion: "23sec.signed-bundle.v1";
   kid: string;
-  alg: "EdDSA";
+  alg: BundleSigningAlg;
   payload: {
     runId: string;
     companySlug: string;
@@ -116,15 +118,27 @@ export interface TestingProfileCatalogEntry {
   promptDigest: string;
 }
 
+export interface MlDsa87PublicJwk {
+  kty: "AKP";
+  alg: "ML-DSA-87";
+  pub: string;
+  kid: string;
+  use?: "sig";
+}
+
+export interface LegacyEd25519PublicJwk {
+  kty: "OKP";
+  crv: "Ed25519";
+  x: string;
+  kid: string;
+  use?: "sig";
+  alg?: "EdDSA";
+}
+
+export type SigningPublicJwk = MlDsa87PublicJwk | LegacyEd25519PublicJwk;
+
 export interface JwksDocument {
-  keys: Array<{
-    kty: "OKP";
-    crv: "Ed25519";
-    x: string;
-    kid: string;
-    use?: "sig";
-    alg?: "EdDSA";
-  }>;
+  keys: SigningPublicJwk[];
 }
 
 export const MODEL_META: Readonly<
