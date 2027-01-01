@@ -740,9 +740,115 @@ export type WizardGoal =
   | "appsec_launch"
   | "payments_data";
 
+export interface WizardCountryOption {
+  code: string;
+  name: string;
+  region: WizardRegion;
+  hkma?: boolean;
+  aliases?: readonly string[];
+  regNote: string;
+}
+
+export const WIZARD_COUNTRIES: readonly WizardCountryOption[] = [
+  { code: "US", name: "United States", region: "us", aliases: ["usa", "america", "u.s.", "u.s.a."], regNote: "SOC 2 · HIPAA · FedRAMP · NIST" },
+  { code: "GB", name: "United Kingdom", region: "uk", aliases: ["uk", "u.k.", "britain", "england", "scotland", "wales"], regNote: "NCSC CHECK · CBEST · CREST" },
+  { code: "DE", name: "Germany", region: "eu", aliases: ["deutschland"], regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "FR", name: "France", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "NL", name: "Netherlands", region: "eu", aliases: ["holland"], regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "IE", name: "Ireland", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "AU", name: "Australia", region: "global", aliases: ["aus"], regNote: "ISO 27001 · CREST · STAR-FS" },
+  { code: "SG", name: "Singapore", region: "global", regNote: "ISO 27001 · CREST · STAR-FS" },
+  { code: "HK", name: "Hong Kong", region: "apac", hkma: true, regNote: "HKMA iCAST · ISO 27001" },
+  { code: "CA", name: "Canada", region: "global", regNote: "SOC 2 · ISO 27001 · OWASP" },
+  { code: "CH", name: "Switzerland", region: "global", regNote: "ISO 27001 · CREST · STAR-FS" },
+  { code: "JP", name: "Japan", region: "global", regNote: "ISO 27001 · PCI DSS · OWASP" },
+  { code: "ES", name: "Spain", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "IT", name: "Italy", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "SE", name: "Sweden", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "PL", name: "Poland", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "BE", name: "Belgium", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "AT", name: "Austria", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "DK", name: "Denmark", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "FI", name: "Finland", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "PT", name: "Portugal", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "LU", name: "Luxembourg", region: "eu", regNote: "EU DORA · TIBER-EU · NIS2" },
+  { code: "CZ", name: "Czechia", region: "eu", aliases: ["czech republic"], regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "EE", name: "Estonia", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "GR", name: "Greece", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "RO", name: "Romania", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "HU", name: "Hungary", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "BG", name: "Bulgaria", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "HR", name: "Croatia", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "SK", name: "Slovakia", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "SI", name: "Slovenia", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "LT", name: "Lithuania", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "LV", name: "Latvia", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "CY", name: "Cyprus", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "MT", name: "Malta", region: "eu", regNote: "EU DORA · NIS2 · ISO 27001" },
+  { code: "NO", name: "Norway", region: "eu", regNote: "EEA · DORA / NIS2 · ISO 27001" },
+  { code: "NZ", name: "New Zealand", region: "global", regNote: "ISO 27001 · CREST · OWASP" },
+  { code: "KR", name: "South Korea", region: "global", aliases: ["korea"], regNote: "ISO 27001 · PCI DSS · OWASP" },
+  { code: "IN", name: "India", region: "global", regNote: "ISO 27001 · PCI DSS · SOC 2" },
+  { code: "AE", name: "United Arab Emirates", region: "global", aliases: ["uae", "dubai"], regNote: "ISO 27001 · PCI DSS · CREST" },
+  { code: "IL", name: "Israel", region: "global", regNote: "ISO 27001 · SOC 2 · OWASP" },
+  { code: "BR", name: "Brazil", region: "global", regNote: "ISO 27001 · PCI DSS · OWASP" },
+  { code: "MX", name: "Mexico", region: "global", regNote: "ISO 27001 · PCI DSS · SOC 2" },
+] as const;
+
+export const POPULAR_WIZARD_COUNTRY_CODES: readonly string[] = [
+  "US",
+  "GB",
+  "DE",
+  "FR",
+  "NL",
+  "IE",
+  "AU",
+  "SG",
+  "HK",
+  "CA",
+  "CH",
+  "JP",
+];
+
+export function matchWizardCountry(input: string): WizardCountryOption | undefined {
+  const norm = input.trim().toLowerCase();
+  if (!norm) return undefined;
+  return WIZARD_COUNTRIES.find(
+    (c) =>
+      c.name.toLowerCase() === norm ||
+      c.code.toLowerCase() === norm ||
+      Boolean(c.aliases?.some((a) => a.toLowerCase() === norm)),
+  );
+}
+
+export function resolveCountryRegulatoryTag(countryInput: string): {
+  label: string;
+  code: string;
+  region: WizardRegion;
+  hkma: boolean;
+} {
+  const match = matchWizardCountry(countryInput);
+  if (match) {
+    return {
+      label: match.name,
+      code: match.code,
+      region: match.region,
+      hkma: Boolean(match.hkma),
+    };
+  }
+  const clean = countryInput.trim();
+  return {
+    label: clean,
+    code: "INTL",
+    region: "global",
+    hkma: false,
+  };
+}
+
 export interface WizardAnswers {
   industry: WizardIndustry;
   region: WizardRegion;
+  countries?: readonly string[];
   goal: WizardGoal;
 }
 
@@ -783,6 +889,13 @@ export const WIZARD_OPTIONS = {
   ] as const,
 } as const;
 
+function formatNameList(names: readonly string[]): string {
+  if (names.length === 0) return "";
+  if (names.length === 1) return names[0]!;
+  if (names.length === 2) return `${names[0]} & ${names[1]}`;
+  return `${names.slice(0, 2).join(", ")} + ${names.length - 2} more`;
+}
+
 export function recommendAccreditations(answers: WizardAnswers): WizardRecommendationResult {
   const map = new Map<string, WizardRecommendationItem>();
 
@@ -794,6 +907,35 @@ export function recommendAccreditations(answers: WizardAnswers): WizardRecommend
       map.set(profileId, { profileId, priority, reason });
     }
   };
+
+  // Resolve specific countries (if any) into active regulatory scopes
+  const cleanedCountries = Array.from(
+    new Set((answers.countries ?? []).map((c) => c.trim()).filter(Boolean)),
+  );
+  const resolvedCountries = cleanedCountries.map((c) => resolveCountryRegulatoryTag(c));
+  const hasSpecificCountries = resolvedCountries.length > 0;
+
+  const euCountries = resolvedCountries.filter((c) => c.region === "eu").map((c) => c.label);
+  const intlCountries = resolvedCountries.filter((c) => c.region === "global").map((c) => c.label);
+
+  const hasUS = hasSpecificCountries
+    ? resolvedCountries.some((c) => c.region === "us")
+    : answers.region === "us";
+  const hasEU = hasSpecificCountries
+    ? euCountries.length > 0
+    : answers.region === "eu";
+  const hasUK = hasSpecificCountries
+    ? resolvedCountries.some((c) => c.region === "uk")
+    : answers.region === "uk";
+  const hasHK = hasSpecificCountries
+    ? resolvedCountries.some((c) => c.hkma)
+    : answers.region === "apac";
+  const hasGlobal = hasSpecificCountries
+    ? intlCountries.length > 0
+    : answers.region === "global";
+
+  const euCtx = euCountries.length > 0 ? ` (${formatNameList(euCountries)})` : "";
+  const intlCtx = intlCountries.length > 0 ? ` in ${formatNameList(intlCountries)}` : "";
 
   // 1. Industry drivers
   switch (answers.industry) {
@@ -814,12 +956,14 @@ export function recommendAccreditations(answers: WizardAnswers): WizardRecommend
       add("soc2-type2", "essential", "Standard trust framework requested alongside HIPAA BAAs by healthcare buyers.");
       break;
     case "govtech":
-      if (answers.region === "uk") {
+      if (hasUK) {
         add("ncsc-check", "essential", "Aligns with UK government IT Health Check privilege escalation and hardening baselines.");
-      } else if (answers.region === "eu") {
-        add("nis2", "essential", "Covers EU essential-entity supply-chain, dependency pinning, and vulnerability handling.");
-        add("iso-27001", "essential", "Standard international Annex A baseline expected in European public-sector tenders.");
-      } else {
+      }
+      if (hasEU) {
+        add("nis2", "essential", `Covers EU essential-entity supply-chain, dependency pinning, and vulnerability handling${euCtx}.`);
+        add("iso-27001", "essential", `Standard international Annex A baseline expected in European public-sector tenders${euCtx}.`);
+      }
+      if (hasUS || (!hasUK && !hasEU)) {
         add("fedramp-3pao", "essential", "Evaluates US federal cloud boundary isolation, FIPS 140-3 crypto, and AC/AU/IA controls.");
         add("nist-sp-800-115", "essential", "Applies NIST’s systematic federal technical testing methodology across your attack surface.");
       }
@@ -830,70 +974,79 @@ export function recommendAccreditations(answers: WizardAnswers): WizardRecommend
       break;
   }
 
-  // 2. Region / jurisdiction drivers
-  switch (answers.region) {
-    case "us":
-      add("soc2-type2", "essential", "The default trust framework requested by US enterprise procurement and CISOs.");
-      if (answers.industry === "govtech") {
-        add("fedramp-3pao", "essential", "Required technical lens for US federal cloud workloads.");
-      }
-      break;
-    case "eu":
-      if (answers.industry === "fintech" || answers.goal === "adversarial") {
-        add("dora-tlpt", "essential", "Maps directly to EU DORA threat-led testing and fail-closed ICT resilience rules.");
-        add("tiber-eu", "recommended", "Models ECB intelligence-led attack chains targeting critical EU financial functions.");
-      } else {
-        add("nis2", "essential", "Addresses EU NIS2 Article 21 supply-chain and vulnerability handling controls.");
-        add("iso-27001", "recommended", "Most widely recognized technical security standard across European enterprises.");
-      }
-      break;
-    case "uk":
-      if (answers.industry === "fintech" || answers.goal === "adversarial") {
-        add("cbest", "essential", "Simulates Bank of England / FCA crown-jewel and dual-control adversarial scenarios.");
-      } else {
-        add("ncsc-check", "essential", "Matches UK public-sector and regulated enterprise technical health check baselines.");
-      }
-      add("iso-27001", "recommended", "Widely required by UK enterprise procurement alongside CREST/NCSC assurance.");
-      break;
-    case "apac":
-      if (answers.industry === "fintech" || answers.goal === "adversarial" || answers.goal === "payments_data") {
-        add("icast", "essential", "Tests HKMA cyber resilience scenarios: transaction anti-replay, API BOLA/BFLA, and bulk export guards.");
-      }
-      add("iso-27001", "essential", "Primary cross-border enterprise security framework across APAC and Hong Kong.");
-      break;
-    case "global":
-      add("soc2-type2", "recommended", "Covers US enterprise buyers and Trust Services tenant isolation.");
-      add("iso-27001", "recommended", "Covers international Annex A expectations across EU, UK, and APAC.");
-      break;
+  // 2. Country / jurisdiction drivers (supports multi-country combinations)
+  if (hasUS) {
+    add("soc2-type2", "essential", "The default trust framework requested by United States enterprise procurement and CISOs.");
+    if (answers.industry === "govtech") {
+      add("fedramp-3pao", "essential", "Required technical lens for US federal cloud workloads.");
+    }
+  }
+  if (hasEU) {
+    if (answers.industry === "fintech" || answers.goal === "adversarial") {
+      add("dora-tlpt", "essential", `Maps directly to EU DORA threat-led testing and fail-closed ICT resilience rules${euCtx}.`);
+      add("tiber-eu", "recommended", `Models ECB intelligence-led attack chains targeting critical EU financial functions${euCtx}.`);
+    } else {
+      add("nis2", "essential", `Addresses EU NIS2 Article 21 supply-chain and vulnerability handling controls${euCtx}.`);
+      add("iso-27001", "recommended", `Most widely recognized technical security standard across European enterprises${euCtx}.`);
+    }
+  }
+  if (hasUK) {
+    if (answers.industry === "fintech" || answers.goal === "adversarial") {
+      add("cbest", "essential", "Simulates Bank of England / FCA crown-jewel and dual-control adversarial scenarios for the United Kingdom.");
+    } else {
+      add("ncsc-check", "essential", "Matches United Kingdom public-sector and regulated enterprise technical health check baselines.");
+    }
+    add("iso-27001", "recommended", "Widely required by UK enterprise procurement alongside CREST/NCSC assurance.");
+  }
+  if (hasHK) {
+    if (answers.industry === "fintech" || answers.goal === "adversarial" || answers.goal === "payments_data") {
+      add("icast", "essential", "Tests HKMA cyber resilience scenarios for Hong Kong: transaction anti-replay, API BOLA/BFLA, and bulk export guards.");
+    }
+    add("iso-27001", "essential", "Primary cross-border enterprise security framework across Hong Kong and APAC.");
+  }
+  if (hasGlobal) {
+    add(
+      "iso-27001",
+      intlCountries.length > 0 ? "essential" : "recommended",
+      intlCountries.length > 0
+        ? `Primary internationally recognized Annex A security baseline for enterprise buyers${intlCtx}.`
+        : "Covers international Annex A expectations across EU, UK, and APAC.",
+    );
+    if (!hasUS) {
+      add("soc2-type2", "recommended", "Covers US & global enterprise buyers expecting Trust Services tenant isolation.");
+    }
   }
 
   // 3. Goal drivers
   switch (answers.goal) {
     case "enterprise_deals":
       add("soc2-type2", "essential", "Directly answers the #1 trust standard in enterprise vendor questionnaires.");
-      if (answers.region !== "us") {
-        add("iso-27001", "recommended", "Strengthens global vendor reviews outside North America.");
+      if (!hasUS || hasEU || hasUK || hasHK || hasGlobal) {
+        add("iso-27001", "recommended", "Strengthens international vendor reviews alongside SOC 2.");
       }
       break;
     case "regulatory":
-      if (answers.region === "eu" && answers.industry === "fintech") {
-        add("dora-tlpt", "essential", "Prepares code paths ahead of formal EU DORA ICT resilience reviews.");
+      if (hasEU && answers.industry === "fintech") {
+        add("dora-tlpt", "essential", `Prepares code paths ahead of formal EU DORA ICT resilience reviews${euCtx}.`);
       } else if (answers.industry === "healthcare") {
         add("hipaa", "essential", "Verifies §164.312 technical safeguards ahead of HIPAA reviews.");
-      } else if (answers.industry === "govtech" && answers.region !== "uk") {
+      } else if (answers.industry === "govtech" && hasUS) {
         add("fedramp-3pao", "essential", "Checks NIST 800-53 Rev 5 cloud technical controls before 3PAO engagement.");
       } else {
         add("iso-27001", "recommended", "Establishes clean Annex A technical evidence prior to external audits.");
       }
       break;
     case "adversarial":
-      if (answers.region === "uk") {
+      if (hasUK) {
         add("cbest", "essential", "Highest-rigor (1.2×) UK threat-led adversarial simulation lens.");
-      } else if (answers.region === "eu") {
-        add("tiber-eu", "essential", "Highest-rigor (1.2×) EU intelligence-led chained attack-path simulation.");
-      } else if (answers.region === "apac") {
-        add("icast", "essential", "Adversarial simulation tailored for HKMA / APAC threat scenarios.");
-      } else {
+      }
+      if (hasEU) {
+        add("tiber-eu", "essential", `Highest-rigor (1.2×) EU intelligence-led chained attack-path simulation${euCtx}.`);
+      }
+      if (hasHK) {
+        add("icast", "essential", "Adversarial simulation tailored for HKMA / Hong Kong threat scenarios.");
+      }
+      if (!hasUK && !hasEU && !hasHK) {
         add("star-fs", "essential", "Focuses on multi-stage exploitation chaining and business-logic abuse.");
       }
       break;
@@ -911,10 +1064,13 @@ export function recommendAccreditations(answers: WizardAnswers): WizardRecommend
       break;
   }
 
-  // Sort: essential first, then higher rigorWeight from catalog, capped to a focused set of 3–5 profiles
+  // Sort: essential first, then higher rigorWeight from catalog
   const catalogById = new Map(
     (profilesCatalogRaw as TestingProfileCatalogEntry[]).map((p) => [p.id, p]),
   );
+
+  const activeRegionCount = [hasUS, hasEU, hasUK, hasHK].filter(Boolean).length;
+  const maxItems = activeRegionCount > 1 ? 6 : 5;
 
   const items = Array.from(map.values())
     .filter((item) => catalogById.has(item.profileId))
@@ -924,7 +1080,7 @@ export function recommendAccreditations(answers: WizardAnswers): WizardRecommend
       const wb = catalogById.get(b.profileId)?.rigorWeight ?? 1;
       return wb - wa;
     })
-    .slice(0, 5);
+    .slice(0, maxItems);
 
   // Determine closest Starter Pack by overlap
   const recIds = new Set(items.map((i) => i.profileId));
@@ -939,10 +1095,12 @@ export function recommendAccreditations(answers: WizardAnswers): WizardRecommend
   }
 
   const indLabel = WIZARD_OPTIONS.industries.find((x) => x.id === answers.industry)?.label ?? answers.industry;
-  const regLabel = WIZARD_OPTIONS.regions.find((x) => x.id === answers.region)?.label ?? answers.region;
+  const marketLabel = hasSpecificCountries
+    ? formatNameList(resolvedCountries.map((c) => c.label))
+    : (WIZARD_OPTIONS.regions.find((x) => x.id === answers.region)?.label ?? answers.region);
   const goalLabel = WIZARD_OPTIONS.goals.find((x) => x.id === answers.goal)?.label ?? answers.goal;
 
-  const summary = `Tailored ${items.length}-profile set for ${indLabel} operating in ${regLabel} focused on ${goalLabel}.`;
+  const summary = `Tailored ${items.length}-profile set for ${indLabel} operating in ${marketLabel} focused on ${goalLabel}.`;
 
   return { items, summary, closestPackId };
 }

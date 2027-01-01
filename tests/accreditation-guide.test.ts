@@ -4,9 +4,12 @@ import {
   ACCREDITATION_GUIDE,
   STACK_LAYERS,
   STARTER_PACKS,
+  WIZARD_COUNTRIES,
   WIZARD_OPTIONS,
   computeCombinedStackCoverage,
+  matchWizardCountry,
   recommendAccreditations,
+  resolveCountryRegulatoryTag,
 } from "../src/data/accreditationGuide";
 import type { TestingProfileCatalogEntry } from "../src/types";
 
@@ -130,5 +133,64 @@ describe("23security-site accreditation guide, starter packs, wizard & stack cov
     const empty = computeCombinedStackCoverage([]);
     expect(empty.client.maxIntensity).toBe(0);
     expect(empty.apiAuth.coveredByCount).toBe(0);
+  });
+
+  it("supports specific countries, aliases, multi-country mixes, and custom countries in wizard recommendations", () => {
+    expect(WIZARD_COUNTRIES.length).toBeGreaterThanOrEqual(30);
+    expect(matchWizardCountry("UK")?.code).toBe("GB");
+    expect(matchWizardCountry("USA")?.code).toBe("US");
+    expect(matchWizardCountry("Germany")?.region).toBe("eu");
+    expect(resolveCountryRegulatoryTag("Taiwan").code).toBe("INTL");
+
+    // Specific EU countries trigger EU DORA / NIS2 and cite the country
+    const deFintech = recommendAccreditations({
+      industry: "fintech",
+      region: "global",
+      countries: ["Germany", "France"],
+      goal: "regulatory",
+    });
+    expect(deFintech.items.map((i) => i.profileId)).toContain("dora-tlpt");
+    expect(deFintech.summary).toContain("Germany & France");
+
+    // Hong Kong triggers HKMA iCAST; Australia does NOT force Hong Kong's iCAST
+    const hkFintech = recommendAccreditations({
+      industry: "fintech",
+      region: "global",
+      countries: ["Hong Kong"],
+      goal: "adversarial",
+    });
+    expect(hkFintech.items.map((i) => i.profileId)).toContain("icast");
+
+    const auFintech = recommendAccreditations({
+      industry: "fintech",
+      region: "global",
+      countries: ["Australia", "Singapore"],
+      goal: "enterprise_deals",
+    });
+    expect(auFintech.items.map((i) => i.profileId)).not.toContain("icast");
+    expect(auFintech.items.map((i) => i.profileId)).toContain("iso-27001");
+    expect(auFintech.summary).toContain("Australia & Singapore");
+
+    // Multi-country US + UK + Germany combines all 3 regulatory contexts
+    const multiCountry = recommendAccreditations({
+      industry: "govtech",
+      region: "global",
+      countries: ["United States", "United Kingdom", "Germany"],
+      goal: "regulatory",
+    });
+    const multiIds = multiCountry.items.map((i) => i.profileId);
+    expect(multiIds).toContain("fedramp-3pao");
+    expect(multiIds).toContain("ncsc-check");
+    expect(multiIds).toContain("nis2");
+
+    // Custom typed country works cleanly without crashing
+    const customCountry = recommendAccreditations({
+      industry: "saas",
+      region: "global",
+      countries: ["South Africa"],
+      goal: "enterprise_deals",
+    });
+    expect(customCountry.items.length).toBeGreaterThanOrEqual(3);
+    expect(customCountry.summary).toContain("South Africa");
   });
 });
