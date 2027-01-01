@@ -44,7 +44,7 @@ export function App() {
               <div className="brand-title">
                 23Security <span className="pill pill-verified" style={{ fontSize: 10 }}>V1.0</span>
               </div>
-              <div className="brand-sub">23Security.com.au</div>
+              <div className="brand-sub">23Security.io</div>
             </div>
           </div>
 
@@ -116,7 +116,7 @@ export function App() {
           style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14 }}
         >
           <div>
-            <strong style={{ color: "#e2e8f0" }}>23Security (23Security.com.au)</strong> — Zero-Code-Access, Cryptographically Verifiable Multi-Model Security Attestation Platform.
+            <strong style={{ color: "#e2e8f0" }}>23Security (23Security.io)</strong> — Zero-Code-Access, Cryptographically Verifiable Multi-Model Security Attestation Platform.
           </div>
           <div className="mono" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
             <a href="/.well-known/23sec-jwks.json" target="_blank" rel="noreferrer">

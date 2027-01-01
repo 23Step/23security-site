@@ -1,7 +1,7 @@
 {
   "name": "23security-site",
   "version": "1.0.0",
-  "description": "23Security.com.au — Public Static Trust Center, Multi-Model Leaderboard, Client-Side Cryptographic Verifier, Edge Invite Gate, and Gated Company Profile PR Repository",
+  "description": "23Security.io — Public Static Trust Center, Multi-Model Leaderboard, Client-Side Cryptographic Verifier, Edge Invite Gate, and Gated Company Profile PR Repository",
   "type": "module",
   "license": "Apache-2.0",
   "engines": {

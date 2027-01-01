@@ -16,9 +16,10 @@
       "head_sampling_rate": 0.1
     }
   },
+  // Deployed under Cloudflare account konradjanica@gmail.com (zone: 23security.io)
   "routes": [
-    { "pattern": "23security.com.au", "custom_domain": true },
-    { "pattern": "www.23security.com.au", "custom_domain": true }
+    { "pattern": "23security.io", "custom_domain": true },
+    { "pattern": "www.23security.io", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",
@@ -27,8 +28,8 @@
     "run_worker_first": ["/api/*", "/badges/*", "/invite/*", "/.well-known/*"]
   },
   "vars": {
-    "SITE_ORIGIN": "https://23security.com.au",
-    "PLATFORM_API_ORIGIN": "https://api.23security.com.au",
+    "SITE_ORIGIN": "https://23security.io",
+    "PLATFORM_API_ORIGIN": "https://api.23security.io",
     "ACTIONS_REPO_URL": "https://github.com/23Step/23security-actions",
     "SITE_REPO_URL": "https://github.com/23Step/23security-site"
   }

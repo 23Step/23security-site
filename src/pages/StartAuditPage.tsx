@@ -86,7 +86,7 @@ jobs:
           [Terminal, "2. Run on GitHub-Hosted VM", "Pinned 23security-actions@v1.0.0 runs read-only with BYOK secrets. Zero source code leaves GitHub."],
           [ShieldCheck, "3. OIDC Verify & Sign", "23Security verifies GitHub OIDC claims and signs independent Gemini, Opus, and Astra 23Sec scores."],
           [GitPullRequest, "4. Private Compliance PR", "Full report lands in your private compliance repo (Read + Merge/Close + Invite Viewers only)."],
-          [GitMerge, "5. Merge -> Auto-Publish", "Merging the compliance PR auto-merges sanitized scores into 23Security.com.au (or Invite-Only)."],
+          [GitMerge, "5. Merge -> Auto-Publish", "Merging the compliance PR auto-merges sanitized scores into 23Security.io (or Invite-Only)."],
         ].map(([Icon, title, desc]) => {
           const IconComp = Icon as typeof CreditCard;
           return (

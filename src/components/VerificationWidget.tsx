@@ -48,7 +48,7 @@ export function VerificationWidget({
 
   if (!activeBundle) return null;
 
-  const cliCommand = `npx 23sec-verify ./${activeBundle.payload.companySlug}-${activeBundle.payload.scoreIdentifier}.json --jwks https://23security.com.au/.well-known/23sec-jwks.json`;
+  const cliCommand = `npx 23sec-verify ./${activeBundle.payload.companySlug}-${activeBundle.payload.scoreIdentifier}.json --jwks https://23security.io/.well-known/23sec-jwks.json`;
 
   const handleDownload = () => {
     const blob = new Blob([JSON.stringify(activeBundle, null, 2)], { type: "application/json" });

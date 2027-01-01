@@ -1,6 +1,6 @@
-# 23security-site (`23Security.com.au`)
+# 23security-site (`23Security.io`)
 
-Public Static Trust Center, Multi-Model Leaderboard, Client-Side Web Crypto Ed25519 Verifier, Edge-Gated Invite-Only Portal, and Gated Customer Profile PR Repository for **[23Security](https://23security.com.au)**.
+Public Static Trust Center, Multi-Model Leaderboard, Client-Side Web Crypto Ed25519 Verifier, Edge-Gated Invite-Only Portal, and Gated Customer Profile PR Repository for **[23Security](https://23security.io)**.
 
 ## Features
 - **Public Multi-Model Leaderboard:** Independently ranks and filters organizations by `23Sec-V1.0-Gemini`, `23Sec-V1.0-Opus`, and `23Sec-V1.0-Astra` (never collapsed into a forced blended score), plus all 16 OSS testing profiles and Action versions.

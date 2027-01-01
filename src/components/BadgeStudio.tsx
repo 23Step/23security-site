@@ -25,8 +25,8 @@ export function BadgeStudio({ companySlug, companyName, bundles }: BadgeStudioPr
     setTimeout(() => setCopiedId(null), 1600);
   };
 
-  const summaryUrl = `https://23security.com.au/badges/${companySlug}/summary.svg`;
-  const summaryMd = `[![23Security Attested](${summaryUrl})](https://23security.com.au/company/${companySlug})`;
+  const summaryUrl = `https://23security.io/badges/${companySlug}/summary.svg`;
+  const summaryMd = `[![23Security Attested](${summaryUrl})](https://23security.io/company/${companySlug})`;
 
   return (
     <div className="card">
@@ -69,8 +69,8 @@ export function BadgeStudio({ companySlug, companyName, bundles }: BadgeStudioPr
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 10 }}>
           {entries.map((entry) => {
-            const url = `https://23security.com.au/badges/${companySlug}/${entry.variant}.svg`;
-            const md = `[![${entry.scoreIdentifier}](${url})](https://23security.com.au/company/${companySlug})`;
+            const url = `https://23security.io/badges/${companySlug}/${entry.variant}.svg`;
+            const md = `[![${entry.scoreIdentifier}](${url})](https://23security.io/company/${companySlug})`;
             return (
               <div
                 key={entry.scoreIdentifier}
