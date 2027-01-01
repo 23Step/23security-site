@@ -20,6 +20,8 @@ export interface ProfileDigestInfo {
   promptDigest: string;
 }
 
+export const STRIPE_PAYMENT_LINK_URL = "https://buy.stripe.com/9B6bIU2F8aOl4rEazSfjG00";
+
 const APPROVED_MODELS = [
   { id: "gemini-neon xhard", scoreId: "23Sec-V1.0-Gemini", secret: "GEMINI_API_KEY" },
   { id: "opus 5.6 max", scoreId: "23Sec-V1.0-Opus", secret: "OPUS_API_KEY" },
@@ -83,10 +85,7 @@ export function buildWorkflowYaml(config: {
   const models = sanitizeModels(config.models);
   const activeSecrets = APPROVED_MODELS.filter((m) => models.includes(m.id));
 
-  const secretLines = [
-    `      RUN_AUTHORIZATION_TOKEN: \${{ secrets.SEC23_RUN_TOKEN }}`,
-    ...activeSecrets.map((m) => `      ${m.secret}: \${{ secrets.${m.secret} }}`),
-  ];
+  const secretLines = activeSecrets.map((m) => `      ${m.secret}: \${{ secrets.${m.secret} }}`);
 
   return `name: 23Security Cryptographic Attestation
 on:
@@ -146,7 +145,7 @@ export function generateDynamicAiInstructions(
     models,
   });
 
-  const secretList = ["SEC23_RUN_TOKEN", ...activeModels.map((m) => m.secret)];
+  const secretList = activeModels.map((m) => m.secret);
   const profileLines = profiles
     .map((p) => `- \`${p.id}@v${p.version}\` (**${p.name}**, ${p.category}) — digest \`${p.promptDigest}\``)
     .join("\n");
@@ -255,9 +254,10 @@ ${modelLines}
 ### Methodology-Aligned Profiles (Methodology-Aligned — Not Legal Human Certification)
 ${profileLines}
 
-## 4. Configure Required GitHub Repository Secrets (BYOK + \$100 Run Token)
-Check whether the following GitHub Actions secrets already exist via \`gh secret list${ghRepoFlag}\`. Ask the user to set any missing secret directly in GitHub Settings (or interactively via \`gh secret set <NAME>${ghRepoFlag}\` — never ask them to paste raw secrets into chat):
-${secretList.map((s) => `- \`${s}\`${s === "SEC23_RUN_TOKEN" ? " — single-use $100 USD flat run authorization token from 23Security Stripe checkout" : " — customer BYOK API key (stays strictly inside your GitHub-hosted runner)"}`).join("\n")}
+## 4. Buy Run Credit (\$100 USD) & Configure BYOK GitHub Secrets
+1. **Authorize a run (zero token rotation):** Purchase 1+ attestation run credit(s) (\$100 USD flat, incl. tax) at **${STRIPE_PAYMENT_LINK_URL}** and enter your GitHub repository (\`owner/repo\`). Your credit is automatically bound to your repository's signed GitHub OIDC identity — **no \`SEC23_RUN_TOKEN\` secret is required** (an optional \`RUN_AUTHORIZATION_TOKEN\` secret is still supported for third-party sponsored runs).
+2. **Configure BYOK LLM secrets once:** Check existing secrets via \`gh secret list${ghRepoFlag}\`. Ask the user to set any missing BYOK key directly in GitHub Settings (or interactively via \`gh secret set <NAME>${ghRepoFlag}\` — never ask them to paste raw keys into chat):
+${secretList.map((s) => `- \`${s}\` — customer BYOK API key (stays strictly inside your GitHub-hosted runner)`).join("\n")}
 
 ## 5. Commit, Trigger, and Review Private Compliance PR
 1. Commit \`.github/workflows/23security.yml\` on a branch, open a PR (or push to default branch if requested), and ensure GitHub Actions has \`id-token: write\` allowed.

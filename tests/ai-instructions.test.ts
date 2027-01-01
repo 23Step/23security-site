@@ -32,6 +32,8 @@ describe("23security-site dynamic AI instructions generator", () => {
     expect(md).not.toContain("OPUS_API_KEY");
     expect(md).toContain("sha256:");
     expect(md).toContain("https://23security.io/badges/aegis-pay/summary.svg");
+    expect(md).toContain("https://buy.stripe.com/9B6bIU2F8aOl4rEazSfjG00");
+    expect(md).not.toContain("RUN_AUTHORIZATION_TOKEN: ${{ secrets.SEC23_RUN_TOKEN }}");
     expect(md).toContain("23Step/23security-actions/.github/workflows/23sec-attest.yml@v1.0.0");
   });
 
