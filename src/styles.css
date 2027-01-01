@@ -506,6 +506,114 @@ textarea {
   font-size: 12.5px;
 }
 
+/* Tooltips */
+.tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tip-block {
+  display: flex;
+  width: 100%;
+}
+
+.tip-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: help;
+  border-radius: 999px;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.tip-icon-btn:hover,
+.tip-icon-btn:focus-visible {
+  color: var(--accent-gemini);
+  background: rgba(56, 189, 248, 0.12);
+  outline: none;
+}
+
+.tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  z-index: 60;
+  width: max-content;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(4, 8, 18, 0.98);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.48;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+
+.tip-align-center .tip-bubble {
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+}
+
+.tip-align-left .tip-bubble {
+  left: 0;
+  transform: translateY(4px);
+}
+
+.tip-align-right .tip-bubble {
+  right: 0;
+  transform: translateY(4px);
+}
+
+.tip-wrap:hover,
+.tip-wrap:focus-within {
+  z-index: 70;
+}
+
+.tip-wrap:hover > .tip-bubble,
+.tip-wrap:focus-within > .tip-bubble {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tip-align-center:hover > .tip-bubble,
+.tip-align-center:focus-within > .tip-bubble {
+  transform: translateX(-50%) translateY(0);
+}
+
+.tip-align-left:hover > .tip-bubble,
+.tip-align-left:focus-within > .tip-bubble,
+.tip-align-right:hover > .tip-bubble,
+.tip-align-right:focus-within > .tip-bubble {
+  transform: translateY(0);
+}
+
+.tip-title {
+  display: block;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 3px;
+}
+
+.tip-meta {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #38bdf8;
+}
+
 @media (max-width: 960px) {
   .score-cards-grid,
   .two-col,

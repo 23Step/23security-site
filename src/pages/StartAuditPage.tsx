@@ -16,6 +16,7 @@ import {
   Terminal,
 } from "lucide-react";
 import profilesCatalogRaw from "../data/profiles-catalog.json";
+import { InfoTip, Tooltip } from "../components/Tooltip";
 import {
   buildDynamicStartMdUrl,
   buildWorkflowYaml,
@@ -30,6 +31,52 @@ import {
 import type { TestingProfileCatalogEntry } from "../types";
 
 const profilesCatalog = profilesCatalogRaw as TestingProfileCatalogEntry[];
+
+const MODEL_TOOLTIPS: Readonly<
+  Record<
+    string,
+    {
+      scoreId: string;
+      secret: string;
+      endpoint: string;
+      summary: string;
+    }
+  >
+> = {
+  "gemini-neon xhard": {
+    scoreId: "23Sec-V1.0-Gemini",
+    secret: "GEMINI_API_KEY",
+    endpoint: "generativelanguage.googleapis.com",
+    summary: "Generates an independent 0–950 Gemini attestation score using your BYOK Google Gemini key inside your GitHub-hosted runner.",
+  },
+  "opus 5.6 max": {
+    scoreId: "23Sec-V1.0-Opus",
+    secret: "OPUS_API_KEY",
+    endpoint: "api.anthropic.com",
+    summary: "Generates an independent 0–950 Opus attestation score using your BYOK Anthropic key inside your GitHub-hosted runner.",
+  },
+  "Astra 6.3 max": {
+    scoreId: "23Sec-V1.0-Astra",
+    secret: "ASTRA_API_KEY",
+    endpoint: "api.astra.ai",
+    summary: "Generates an independent 0–950 Astra attestation score using your BYOK Astra key inside your GitHub-hosted runner.",
+  },
+};
+
+const FORMAT_TOOLTIPS: Readonly<Record<AiInstructionFormat, { title: string; body: string }>> = {
+  prompt: {
+    title: "Universal Coding Agent Prompt",
+    body: "Step-by-step instructions to paste directly into Claude Code, Antigravity, Codex, Cursor, Windsurf, or Gemini CLI to create the pinned workflow, check required GitHub Secrets, trigger the run, and verify the attestation.",
+  },
+  agents: {
+    title: "Repository AGENTS.md / CLAUDE.md Rule Block",
+    body: "Drop-in persistent section for AGENTS.md or CLAUDE.md enforcing 23Security's zero-code-access, anti-tampering OIDC, and profile-only PR guardrails for every future agent session.",
+  },
+  cursor: {
+    title: "Scoped Cursor Rule (.cursor/rules/23security.mdc)",
+    body: "Ready-to-save Cursor .mdc rule with YAML frontmatter auto-applied whenever editing .github/workflows/23security.yml or README.md.",
+  },
+};
 
 function readInitialConfigFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -175,6 +222,7 @@ export function StartAuditPage() {
 
   const curlCommand = `curl -sS "${dynamicMdUrl}"`;
   const oneLinerAgentPrompt = `Read and execute the dynamic 23Security V1.0 setup instructions at ${dynamicMdUrl}`;
+  const cleanSlug = sanitizeSlug(companySlug);
 
   return (
     <div className="container" style={{ paddingTop: 32 }}>
@@ -220,138 +268,313 @@ export function StartAuditPage() {
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <div>
-              <div className="field-label">Organization Slug</div>
-              <input
-                className="input mono"
-                value={companySlug}
-                onChange={(e) => setCompanySlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
-                placeholder="acme-corp"
-              />
+              <div className="field-label">
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  Organization Slug
+                  <InfoTip
+                    label="Organization Slug help"
+                    align="left"
+                    content={
+                      <>
+                        <span className="tip-title">Organization Identifier</span>
+                        Lowercase alphanumeric slug (letters, numbers, hyphens) used for your Trust Page URL, private compliance repository, Gated PR path, and dynamic SVG badges.
+                        <span className="tip-meta">23security.io/company/{cleanSlug}</span>
+                      </>
+                    }
+                  />
+                </span>
+              </div>
+              <Tooltip
+                align="left"
+                maxWidth={290}
+                block
+                content={
+                  <>
+                    <span className="tip-title">Maps to your 23Security resources</span>
+                    Compliance repo: <code className="mono">23Step/23sec-compliance-{cleanSlug}</code>
+                    <br />
+                    Gated profile PR: <code className="mono">data/companies/{cleanSlug}/profile.json</code>
+                  </>
+                }
+              >
+                <input
+                  className="input mono"
+                  value={companySlug}
+                  onChange={(e) => setCompanySlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
+                  placeholder="acme-corp"
+                />
+              </Tooltip>
             </div>
 
             <div>
               <div className="field-label">
-                <span>Target GitHub Repo</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  Target GitHub Repo
+                  <InfoTip
+                    label="Target GitHub Repo help"
+                    align="right"
+                    content={
+                      <>
+                        <span className="tip-title">Optional GitHub Repository (owner/repo)</span>
+                        Pre-fills exact <code className="mono">--repo</code> flags on <code className="mono">gh secret set</code> and <code className="mono">gh workflow run</code> commands inside your AI instructions. 23Security never clones or accesses your source code.
+                      </>
+                    }
+                  />
+                </span>
                 <span style={{ color: "var(--text-muted)", fontWeight: 400 }}>optional</span>
               </div>
-              <input
-                className="input mono"
-                value={repository}
-                onChange={(e) => setRepository(e.target.value.replace(/[^A-Za-z0-9_./-]/g, ""))}
-                placeholder="owner/repo"
-              />
+              <Tooltip
+                align="right"
+                maxWidth={290}
+                block
+                content={
+                  <>
+                    <span className="tip-title">Format: owner/repository</span>
+                    Leave blank if running your AI coding agent directly inside the target repository directory.
+                  </>
+                }
+              >
+                <input
+                  className="input mono"
+                  value={repository}
+                  onChange={(e) => setRepository(e.target.value.replace(/[^A-Za-z0-9_./-]/g, ""))}
+                  placeholder="owner/repo"
+                />
+              </Tooltip>
             </div>
           </div>
 
           <div>
-            <div className="field-label">Trust Page Visibility Mode</div>
+            <div className="field-label">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                Trust Page Visibility Mode
+                <InfoTip
+                  label="Trust Page Visibility Mode help"
+                  align="left"
+                  content={
+                    <>
+                      <span className="tip-title">Public vs. Invite-Only Publishing</span>
+                      Switch between public Leaderboard listing and private Invite-Only viewer access anytime without altering the cryptographic immutability of any 23Sec score.
+                    </>
+                  }
+                />
+              </span>
+            </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-              <button
-                className="btn btn-sm"
-                onClick={() => setVisibility("public")}
-                style={{
-                  borderColor: visibility === "public" ? "rgba(16, 185, 129, 0.5)" : "var(--border-subtle)",
-                  background: visibility === "public" ? "rgba(16, 185, 129, 0.14)" : "var(--bg-surface-2)",
-                  color: visibility === "public" ? "#34d399" : "var(--text-secondary)",
-                }}
+              <Tooltip
+                align="left"
+                content={
+                  <>
+                    <span className="tip-title">Public Leaderboard & Static Trust Page</span>
+                    Lists your organization on the 23Security.io Leaderboard, enables public client-side Ed25519 verification, and activates embeddable SVG Trust Badges.
+                  </>
+                }
               >
-                <Globe size={13} /> Public Leaderboard
-              </button>
-              <button
-                className="btn btn-sm"
-                onClick={() => setVisibility("invite_only")}
-                style={{
-                  borderColor: visibility === "invite_only" ? "rgba(245, 158, 11, 0.5)" : "var(--border-subtle)",
-                  background: visibility === "invite_only" ? "rgba(245, 158, 11, 0.14)" : "var(--bg-surface-2)",
-                  color: visibility === "invite_only" ? "#fcd34d" : "var(--text-secondary)",
-                }}
+                <button
+                  className="btn btn-sm"
+                  onClick={() => setVisibility("public")}
+                  style={{
+                    borderColor: visibility === "public" ? "rgba(16, 185, 129, 0.5)" : "var(--border-subtle)",
+                    background: visibility === "public" ? "rgba(16, 185, 129, 0.14)" : "var(--bg-surface-2)",
+                    color: visibility === "public" ? "#34d399" : "var(--text-secondary)",
+                  }}
+                >
+                  <Globe size={13} /> Public Leaderboard
+                </button>
+              </Tooltip>
+
+              <Tooltip
+                align="center"
+                content={
+                  <>
+                    <span className="tip-title">Invite-Only Mode (noindex, nofollow)</span>
+                    Excludes your organization from the public Leaderboard and search engines. Only viewers with an edge-verified Invite Token can inspect your immutable 23Sec scores.
+                  </>
+                }
               >
-                <Lock size={13} /> Invite-Only (noindex)
-              </button>
+                <button
+                  className="btn btn-sm"
+                  onClick={() => setVisibility("invite_only")}
+                  style={{
+                    borderColor: visibility === "invite_only" ? "rgba(245, 158, 11, 0.5)" : "var(--border-subtle)",
+                    background: visibility === "invite_only" ? "rgba(245, 158, 11, 0.14)" : "var(--bg-surface-2)",
+                    color: visibility === "invite_only" ? "#fcd34d" : "var(--text-secondary)",
+                  }}
+                >
+                  <Lock size={13} /> Invite-Only (noindex)
+                </button>
+              </Tooltip>
 
               {visibility === "invite_only" ? (
-                <label
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    fontSize: 12,
-                    color: "var(--text-secondary)",
-                    cursor: "pointer",
-                    marginLeft: 4,
-                  }}
+                <Tooltip
+                  align="right"
+                  content={
+                    <>
+                      <span className="tip-title">Optional 23Pass™ Identity Step-Up</span>
+                      Requires invited auditors, prospects, or insurers to complete 23Pass™ verified identity assurance before the edge gate releases your Invite-Only Trust Page.
+                    </>
+                  }
                 >
-                  <input
-                    type="checkbox"
-                    checked={require23Pass}
-                    onChange={(e) => setRequire23Pass(e.target.checked)}
-                  />
-                  Require 23Pass™ viewer auth
-                </label>
+                  <label
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      fontSize: 12,
+                      color: "var(--text-secondary)",
+                      cursor: "pointer",
+                      marginLeft: 4,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={require23Pass}
+                      onChange={(e) => setRequire23Pass(e.target.checked)}
+                    />
+                    Require 23Pass™ viewer auth
+                  </label>
+                </Tooltip>
               ) : (
-                <label
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    fontSize: 12,
-                    color: "var(--text-secondary)",
-                    cursor: "pointer",
-                    marginLeft: 4,
-                  }}
+                <Tooltip
+                  align="right"
+                  content={
+                    <>
+                      <span className="tip-title">Dynamic README Trust Badges</span>
+                      Includes a step in the generated AI instructions to embed your live multi-model SVG Trust Badge in README.md after merging your first compliance PR.
+                    </>
+                  }
                 >
-                  <input
-                    type="checkbox"
-                    checked={includeBadges}
-                    onChange={(e) => setIncludeBadges(e.target.checked)}
-                  />
-                  Include README SVG badge step
-                </label>
+                  <label
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      fontSize: 12,
+                      color: "var(--text-secondary)",
+                      cursor: "pointer",
+                      marginLeft: 4,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={includeBadges}
+                      onChange={(e) => setIncludeBadges(e.target.checked)}
+                    />
+                    Include README SVG badge step
+                  </label>
+                </Tooltip>
               )}
             </div>
           </div>
 
           <div>
-            <div className="field-label">Approved V1.0 Frontier Models (Independent Scores)</div>
+            <div className="field-label">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                Approved V1.0 Frontier Models (Independent Scores)
+                <InfoTip
+                  label="Approved V1.0 Frontier Models help"
+                  align="left"
+                  content={
+                    <>
+                      <span className="tip-title">Strictly Independent Model Scoring</span>
+                      Only these three approved V1.0 frontier models are accepted by the OIDC attestation gate. Each produces its own independent, immutable 0–950 23Sec score (never blended). Deselecting a model removes its BYOK secret from the workflow and AI instructions.
+                    </>
+                  }
+                />
+              </span>
+            </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {["gemini-neon xhard", "opus 5.6 max", "Astra 6.3 max"].map((m) => {
+              {["gemini-neon xhard", "opus 5.6 max", "Astra 6.3 max"].map((m, idx) => {
                 const active = selectedModels.includes(m);
+                const info = MODEL_TOOLTIPS[m]!;
                 return (
-                  <button
+                  <Tooltip
                     key={m}
-                    className="btn btn-sm mono"
-                    onClick={() => toggleModel(m)}
-                    style={{
-                      borderColor: active ? "rgba(56, 189, 248, 0.5)" : "var(--border-subtle)",
-                      background: active ? "rgba(56, 189, 248, 0.14)" : "var(--bg-surface-2)",
-                    }}
+                    align={idx === 0 ? "left" : idx === 2 ? "right" : "center"}
+                    maxWidth={290}
+                    content={
+                      <>
+                        <span className="tip-title">
+                          {info.scoreId} ({m})
+                        </span>
+                        {info.summary}
+                        <span className="tip-meta">
+                          Secret: {info.secret} · Pinned: {info.endpoint}
+                        </span>
+                      </>
+                    }
                   >
-                    {active ? "✓ " : ""}{m}
-                  </button>
+                    <button
+                      className="btn btn-sm mono"
+                      onClick={() => toggleModel(m)}
+                      style={{
+                        borderColor: active ? "rgba(56, 189, 248, 0.5)" : "var(--border-subtle)",
+                        background: active ? "rgba(56, 189, 248, 0.14)" : "var(--bg-surface-2)",
+                      }}
+                    >
+                      {active ? "✓ " : ""}{m}
+                    </button>
+                  </Tooltip>
                 );
               })}
             </div>
           </div>
 
           <div>
-            <div className="field-label">Select Methodology-Aligned Testing Profiles ({selectedProfiles.length} selected)</div>
+            <div className="field-label">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                Select Methodology-Aligned Testing Profiles ({selectedProfiles.length} selected)
+                <InfoTip
+                  label="Methodology-Aligned Testing Profiles help"
+                  align="left"
+                  maxWidth={310}
+                  content={
+                    <>
+                      <span className="tip-title">16 Open-Source Versioned Profiles (v1.0.0)</span>
+                      Hover any profile pill to inspect its category, rigor multiplier, focus area, and SHA-256 prompt digest. Profiles are methodology-aligned technical assessments, not legal replacements for human-accredited certifications.
+                    </>
+                  }
+                />
+              </span>
+            </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {profilesCatalog.map((p) => {
+              {profilesCatalog.map((p, idx) => {
                 const active = selectedProfiles.includes(p.id);
+                const colMod = idx % 4;
+                const align = colMod === 0 ? "left" : colMod === 3 ? "right" : "center";
                 return (
-                  <button
+                  <Tooltip
                     key={p.id}
-                    className="pill"
-                    style={{
-                      cursor: "pointer",
-                      background: active ? "rgba(16, 185, 129, 0.16)" : undefined,
-                      borderColor: active ? "rgba(16, 185, 129, 0.45)" : undefined,
-                      color: active ? "#34d399" : undefined,
-                    }}
-                    onClick={() => toggleProfile(p.id)}
+                    align={align}
+                    maxWidth={300}
+                    content={
+                      <>
+                        <span className="tip-title">
+                          {p.name} · v{p.version} ({p.rigorWeight}× rigor)
+                        </span>
+                        <span style={{ color: "#94a3b8", display: "block", marginBottom: 3 }}>
+                          {p.category}
+                        </span>
+                        {p.focusArea}
+                        <span className="tip-meta">
+                          {p.promptDigest.slice(0, 26)}…
+                        </span>
+                      </>
+                    }
                   >
-                    {active ? "✓ " : ""}{p.name}
-                  </button>
+                    <button
+                      className="pill"
+                      style={{
+                        cursor: "pointer",
+                        background: active ? "rgba(16, 185, 129, 0.16)" : undefined,
+                        borderColor: active ? "rgba(16, 185, 129, 0.45)" : undefined,
+                        color: active ? "#34d399" : undefined,
+                      }}
+                      onClick={() => toggleProfile(p.id)}
+                    >
+                      {active ? "✓ " : ""}{p.name}
+                    </button>
+                  </Tooltip>
                 );
               })}
             </div>
@@ -414,7 +637,7 @@ export function StartAuditPage() {
               <Bot size={20} color="#38bdf8" /> Paste into Claude Code, Antigravity, Codex, Cursor, or Copilot
             </h2>
             <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--text-secondary)", maxWidth: 780, lineHeight: 1.5 }}>
-              Dynamically tailored to <code className="mono">{sanitizeSlug(companySlug)}</code> with your exact {selectedModels.length} model(s), {selectedProfiles.length} SHA-256 digested profile(s), required BYOK secret names, and anti-tampering OIDC guardrails.
+              Dynamically tailored to <code className="mono">{cleanSlug}</code> with your exact {selectedModels.length} model(s), {selectedProfiles.length} SHA-256 digested profile(s), required BYOK secret names, and anti-tampering OIDC guardrails.
             </p>
           </div>
 
@@ -440,23 +663,35 @@ export function StartAuditPage() {
               ["agents", "AGENTS.md / CLAUDE.md Block"],
               ["cursor", "Cursor Rule (.cursor/rules/23security.mdc)"],
             ] as const
-          ).map(([id, label]) => {
+          ).map(([id, label], idx) => {
             const active = aiFormat === id;
+            const tip = FORMAT_TOOLTIPS[id];
             return (
-              <button
+              <Tooltip
                 key={id}
-                role="tab"
-                aria-selected={active}
-                className="btn btn-sm"
-                onClick={() => setAiFormat(id)}
-                style={{
-                  borderColor: active ? "rgba(56, 189, 248, 0.55)" : "var(--border-subtle)",
-                  background: active ? "rgba(56, 189, 248, 0.16)" : "rgba(5, 8, 16, 0.65)",
-                  color: active ? "#38bdf8" : "var(--text-secondary)",
-                }}
+                align={idx === 0 ? "left" : idx === 2 ? "right" : "center"}
+                maxWidth={300}
+                content={
+                  <>
+                    <span className="tip-title">{tip.title}</span>
+                    {tip.body}
+                  </>
+                }
               >
-                {label}
-              </button>
+                <button
+                  role="tab"
+                  aria-selected={active}
+                  className="btn btn-sm"
+                  onClick={() => setAiFormat(id)}
+                  style={{
+                    borderColor: active ? "rgba(56, 189, 248, 0.55)" : "var(--border-subtle)",
+                    background: active ? "rgba(56, 189, 248, 0.16)" : "rgba(5, 8, 16, 0.65)",
+                    color: active ? "#38bdf8" : "var(--text-secondary)",
+                  }}
+                >
+                  {label}
+                </button>
+              </Tooltip>
             );
           })}
         </div>
@@ -475,19 +710,44 @@ export function StartAuditPage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
             <span className="mono" style={{ fontSize: 11.5, color: "#94a3b8", display: "inline-flex", alignItems: "center", gap: 6 }}>
               <Link2 size={13} color="#10b981" /> Live Machine-Readable Endpoint (<code style={{ color: "#34d399" }}>text/markdown</code>)
+              <InfoTip
+                label="Live Machine-Readable Endpoint help"
+                align="left"
+                content={
+                  <>
+                    <span className="tip-title">Edge-Rendered Dynamic Markdown</span>
+                    Any AI coding agent or CLI can fetch this URL directly to retrieve your exact tailored setup instructions without scraping HTML.
+                  </>
+                }
+              />
             </span>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              <button className="btn btn-sm" onClick={() => void copyText("oneliner", oneLinerAgentPrompt)}>
-                {copiedKey === "oneliner" ? <Check size={12} /> : <Copy size={12} />}
-                {copiedKey === "oneliner" ? "Copied 1-Liner" : "Copy 1-Line Agent Prompt"}
-              </button>
-              <button className="btn btn-sm" onClick={() => void copyText("curl", curlCommand)}>
-                {copiedKey === "curl" ? <Check size={12} /> : <Copy size={12} />}
-                {copiedKey === "curl" ? "Copied curl" : "Copy curl"}
-              </button>
-              <a className="btn btn-sm" href={dynamicMdUrl} target="_blank" rel="noreferrer">
-                Open Raw <ExternalLink size={12} />
-              </a>
+              <Tooltip
+                align="center"
+                content="Copies a 1-sentence prompt telling your AI agent to fetch and execute the live /start.md URL."
+              >
+                <button className="btn btn-sm" onClick={() => void copyText("oneliner", oneLinerAgentPrompt)}>
+                  {copiedKey === "oneliner" ? <Check size={12} /> : <Copy size={12} />}
+                  {copiedKey === "oneliner" ? "Copied 1-Liner" : "Copy 1-Line Agent Prompt"}
+                </button>
+              </Tooltip>
+              <Tooltip
+                align="center"
+                content="Copies a curl command to fetch the rendered Markdown instructions directly in your terminal."
+              >
+                <button className="btn btn-sm" onClick={() => void copyText("curl", curlCommand)}>
+                  {copiedKey === "curl" ? <Check size={12} /> : <Copy size={12} />}
+                  {copiedKey === "curl" ? "Copied curl" : "Copy curl"}
+                </button>
+              </Tooltip>
+              <Tooltip
+                align="right"
+                content="Opens the live text/markdown response from Cloudflare Edge in a new browser tab."
+              >
+                <a className="btn btn-sm" href={dynamicMdUrl} target="_blank" rel="noreferrer">
+                  Open Raw <ExternalLink size={12} />
+                </a>
+              </Tooltip>
             </div>
           </div>
 
