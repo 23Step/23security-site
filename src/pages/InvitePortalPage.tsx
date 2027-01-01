@@ -7,9 +7,10 @@ import type { CompanyRecord } from "../types";
 interface InvitePortalPageProps {
   onBack: () => void;
   onOpenProfiles: (profileId?: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function InvitePortalPage({ onBack, onOpenProfiles }: InvitePortalPageProps) {
+export function InvitePortalPage({ onBack, onOpenProfiles, onNavigate }: InvitePortalPageProps) {
   const [companySlug, setCompanySlug] = useState("meridian-defense");
   const [inviteToken, setInviteToken] = useState("");
   const [needs23Pass, setNeeds23Pass] = useState(false);
@@ -111,6 +112,7 @@ export function InvitePortalPage({ onBack, onOpenProfiles }: InvitePortalPagePro
         verifiedWith23Pass={unlocked.verifiedWith23Pass}
         onBack={() => setUnlocked(null)}
         onOpenProfiles={onOpenProfiles}
+        onNavigate={onNavigate}
       />
     );
   }

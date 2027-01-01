@@ -298,6 +298,8 @@ export function generateLlmsTxt(catalog: readonly ProfileDigestInfo[]): string {
 ## Cryptographic Verification & Endpoints
 - [Public Leaderboard & Directory](https://23security.io/)
 - [Open-Source Prompt Profiles Explorer (16 Profiles)](https://23security.io/profiles)
+- [Visual App-Stack Coverage Heatmap (5 Layers × 16 Accreditations)](https://23security.io/stack-coverage)
+- [Buyer & CISO Accreditation Guide + Vendor Executive Summaries](https://23security.io/buyer-guide)
 - [Standalone Browser Verifier](https://23security.io/verify)
 - [Invite-Only Trust Page Portal](https://23security.io/invite)
 - [Platform JWKS (Post-Quantum ML-DSA-87 / RFC 9964 AKP)](https://api.23security.io/.well-known/23sec-jwks.json)

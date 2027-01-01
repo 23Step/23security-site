@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
+  BookOpen,
   Building2,
   ExternalLink,
   GitPullRequest,
   Globe,
+  Layers,
   Lock,
   Mail,
   ShieldCheck,
 } from "lucide-react";
 import jwksData from "../data/jwks.json";
 import profilesCatalogRaw from "../data/profiles-catalog.json";
+import { ACCREDITATION_GUIDE } from "../data/accreditationGuide";
+import { Tooltip } from "../components/Tooltip";
 import { verifyAttestationInBrowser } from "../lib/verifier";
 import { ScoreGauge } from "../components/ScoreGauge";
 import { TrendChart } from "../components/TrendChart";
@@ -33,6 +37,7 @@ interface CompanyTrustPageProps {
   verifiedWith23Pass?: boolean;
   onBack: () => void;
   onOpenProfiles: (profileId?: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 export function CompanyTrustPage({
@@ -42,6 +47,7 @@ export function CompanyTrustPage({
   verifiedWith23Pass = false,
   onBack,
   onOpenProfiles,
+  onNavigate,
 }: CompanyTrustPageProps) {
   const runs = company.attestations.runs;
   const [selectedRunIdx, setSelectedRunIdx] = useState(runs.length - 1);
@@ -263,18 +269,71 @@ export function CompanyTrustPage({
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {activeRun.profiles.map((pid) => {
                 const prof = profileById.get(pid);
+                const guide = ACCREDITATION_GUIDE[pid];
                 return (
-                  <button
+                  <Tooltip
                     key={pid}
-                    className="pill"
-                    style={{ cursor: "pointer", color: "#38bdf8", borderColor: "rgba(56, 189, 248, 0.3)" }}
-                    onClick={() => onOpenProfiles(pid)}
+                    align="left"
+                    maxWidth={290}
+                    content={
+                      <>
+                        <span className="tip-title">
+                          {prof?.name ?? pid} {guide ? `· ${guide.jurisdiction}` : ""}
+                        </span>
+                        {guide?.shortSubtitle ?? prof?.focusArea ?? "Methodology-aligned testing profile"}
+                        <span className="tip-meta">Click to inspect verbatim OSS prompt</span>
+                      </>
+                    }
                   >
-                    {prof?.name ?? pid} (v{prof?.version ?? "1.0.0"}) →
-                  </button>
+                    <button
+                      className="pill"
+                      style={{ cursor: "pointer", color: "#38bdf8", borderColor: "rgba(56, 189, 248, 0.3)" }}
+                      onClick={() => onOpenProfiles(pid)}
+                    >
+                      {prof?.name ?? pid} (v{prof?.version ?? "1.0.0"}) →
+                    </button>
+                  </Tooltip>
                 );
               })}
             </div>
+
+            {onNavigate && (
+              <div
+                style={{
+                  marginTop: 12,
+                  paddingTop: 10,
+                  borderTop: "1px solid rgba(148, 163, 184, 0.1)",
+                  display: "flex",
+                  gap: 8,
+                  flexWrap: "wrap",
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() =>
+                    onNavigate(
+                      isInviteOnlySession
+                        ? `/buyer-guide?profiles=${encodeURIComponent(activeRun.profiles.join(","))}`
+                        : `/buyer-guide?company=${encodeURIComponent(profile.slug)}`,
+                    )
+                  }
+                >
+                  <BookOpen size={12} color="#a78bfa" /> Read Buyer Executive Summary →
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() =>
+                    onNavigate(
+                      `/stack-coverage?profiles=${encodeURIComponent(activeRun.profiles.join(","))}`,
+                    )
+                  }
+                >
+                  <Layers size={12} color="#38bdf8" /> View App-Stack Heatmap →
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>

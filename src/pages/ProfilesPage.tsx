@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
-import { Check, Copy, ExternalLink, FileCode2, Info } from "lucide-react";
+import { BookOpen, Check, Copy, ExternalLink, FileCode2, Info, Layers } from "lucide-react";
 import profilesCatalogRaw from "../data/profiles-catalog.json";
+import { ACCREDITATION_GUIDE } from "../data/accreditationGuide";
 import type { TestingProfileCatalogEntry } from "../types";
 
 const profilesCatalog = profilesCatalogRaw as TestingProfileCatalogEntry[];
 
 interface ProfilesPageProps {
   initialProfileId?: string;
+  onNavigate?: (path: string) => void;
 }
 
-export function ProfilesPage({ initialProfileId }: ProfilesPageProps) {
+export function ProfilesPage({ initialProfileId, onNavigate }: ProfilesPageProps) {
   const [selectedId, setSelectedId] = useState(
     initialProfileId && profilesCatalog.some((p) => p.id === initialProfileId)
       ? initialProfileId
@@ -28,6 +30,7 @@ export function ProfilesPage({ initialProfileId }: ProfilesPageProps) {
   }, []);
 
   const active = profilesCatalog.find((p) => p.id === selectedId) ?? profilesCatalog[0]!;
+  const activeGuide = ACCREDITATION_GUIDE[active.id];
   const githubPromptUrl = `https://github.com/23Step/23security-actions/blob/v1.0.0/${active.githubPromptPath}`;
 
   const sampleWorkflow = `name: 23Security Attestation (${active.name})
@@ -137,13 +140,39 @@ jobs:
         <div className="card" style={{ display: "grid", gap: 16 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
             <div>
-              <span className="pill" style={{ marginBottom: 8 }}>{active.category}</span>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+                <span className="pill">{active.category}</span>
+                {activeGuide && <span className="pill">{activeGuide.jurisdiction}</span>}
+                {activeGuide && <span className="pill">{activeGuide.governingBody}</span>}
+              </div>
               <h2 style={{ margin: "6px 0 4px", fontSize: 22 }}>{active.name}</h2>
-              <div style={{ fontSize: 13.5, color: "var(--text-secondary)" }}>{active.focusArea}</div>
+              <div style={{ fontSize: 13.5, color: "var(--text-secondary)" }}>
+                {activeGuide?.shortSubtitle ?? active.focusArea}
+              </div>
             </div>
-            <a className="btn btn-sm" href={githubPromptUrl} target="_blank" rel="noreferrer">
-              View on GitHub <ExternalLink size={12} />
-            </a>
+            <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
+              {onNavigate && (
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => onNavigate(`/stack-coverage?profiles=${encodeURIComponent(active.id)}`)}
+                  >
+                    <Layers size={12} color="#38bdf8" /> Stack Heatmap
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => onNavigate(`/buyer-guide?profiles=${encodeURIComponent(active.id)}`)}
+                  >
+                    <BookOpen size={12} color="#a78bfa" /> Buyer Guide
+                  </button>
+                </>
+              )}
+              <a className="btn btn-sm" href={githubPromptUrl} target="_blank" rel="noreferrer">
+                View on GitHub <ExternalLink size={12} />
+              </a>
+            </div>
           </div>
 
           <div

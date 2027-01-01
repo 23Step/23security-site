@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { FileCode2, Lock, Rocket, ShieldCheck, Trophy } from "lucide-react";
+import { BookOpen, FileCode2, Layers, Lock, Rocket, ShieldCheck, Trophy } from "lucide-react";
 import publicCompaniesRaw from "./data/public-companies.json";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { CompanyTrustPage } from "./pages/CompanyTrustPage";
 import { ProfilesPage } from "./pages/ProfilesPage";
+import { StackCoveragePage } from "./pages/StackCoveragePage";
+import { BuyerGuidePage } from "./pages/BuyerGuidePage";
 import { VerifyPage } from "./pages/VerifyPage";
 import { InvitePortalPage } from "./pages/InvitePortalPage";
 import { StartAuditPage } from "./pages/StartAuditPage";
@@ -13,24 +15,37 @@ const publicCompanies = publicCompaniesRaw as CompanyRecord[];
 const companyBySlug = new Map(publicCompanies.map((c) => [c.profile.slug, c]));
 
 export function App() {
-  const [pathname, setPathname] = useState(() => window.location.pathname || "/");
+  const [locationState, setLocationState] = useState(() => ({
+    pathname: window.location.pathname || "/",
+    search: window.location.search || "",
+  }));
   const [focusedProfileId, setFocusedProfileId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const onPop = () => setPathname(window.location.pathname || "/");
+    const onPop = () =>
+      setLocationState({
+        pathname: window.location.pathname || "/",
+        search: window.location.search || "",
+      });
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   const navigate = (nextPath: string, profileId?: string) => {
     setFocusedProfileId(profileId);
-    if (nextPath !== pathname) {
-      window.history.pushState({}, "", nextPath);
-      setPathname(nextPath);
+    const parsed = new URL(nextPath, window.location.origin);
+    const nextPathname = parsed.pathname || "/";
+    const nextSearch = parsed.search || "";
+    const fullNext = `${nextPathname}${nextSearch}`;
+    const fullCurrent = `${locationState.pathname}${locationState.search}`;
+    if (fullNext !== fullCurrent) {
+      window.history.pushState({}, "", fullNext);
+      setLocationState({ pathname: nextPathname, search: nextSearch });
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const { pathname, search } = locationState;
   const companyMatch = /^\/company\/([a-z0-9-]+)\/?$/.exec(pathname);
   const activeCompany = companyMatch ? companyBySlug.get(companyMatch[1]!) : undefined;
 
@@ -59,7 +74,19 @@ export function App() {
               className={`nav-btn ${pathname === "/profiles" ? "active" : ""}`}
               onClick={() => navigate("/profiles")}
             >
-              <FileCode2 size={14} /> OSS Profiles (16)
+              <FileCode2 size={14} /> Profiles
+            </button>
+            <button
+              className={`nav-btn ${pathname === "/stack-coverage" ? "active" : ""}`}
+              onClick={() => navigate("/stack-coverage")}
+            >
+              <Layers size={14} /> Stack Heatmap
+            </button>
+            <button
+              className={`nav-btn ${pathname === "/buyer-guide" ? "active" : ""}`}
+              onClick={() => navigate("/buyer-guide")}
+            >
+              <BookOpen size={14} /> Buyer Guide
             </button>
             <button
               className={`nav-btn ${pathname === "/verify" ? "active" : ""}`}
@@ -90,18 +117,39 @@ export function App() {
             company={activeCompany}
             onBack={() => navigate("/")}
             onOpenProfiles={(pid) => navigate("/profiles", pid)}
+            onNavigate={(path) => navigate(path)}
           />
         ) : pathname === "/profiles" ? (
-          <ProfilesPage initialProfileId={focusedProfileId} />
+          <ProfilesPage
+            initialProfileId={focusedProfileId}
+            onNavigate={(path) => navigate(path)}
+          />
+        ) : pathname === "/stack-coverage" ? (
+          <StackCoveragePage
+            key={`stack-${search}`}
+            onNavigate={(path) => navigate(path)}
+            onOpenProfiles={(pid) => navigate("/profiles", pid)}
+          />
+        ) : pathname === "/buyer-guide" ? (
+          <BuyerGuidePage
+            key={`buyer-${search}`}
+            onNavigate={(path) => navigate(path)}
+            onOpenCompany={(slug) => navigate(`/company/${slug}`)}
+            onOpenProfiles={(pid) => navigate("/profiles", pid)}
+          />
         ) : pathname === "/verify" ? (
           <VerifyPage />
         ) : pathname === "/invite" ? (
           <InvitePortalPage
             onBack={() => navigate("/")}
             onOpenProfiles={(pid) => navigate("/profiles", pid)}
+            onNavigate={(path) => navigate(path)}
           />
         ) : pathname === "/start" ? (
-          <StartAuditPage />
+          <StartAuditPage
+            key={`start-${search}`}
+            onNavigate={(path) => navigate(path)}
+          />
         ) : (
           <LeaderboardPage
             onOpenCompany={(slug) => navigate(`/company/${slug}`)}
@@ -119,6 +167,24 @@ export function App() {
             <strong style={{ color: "#e2e8f0" }}>23Security (23Security.io)</strong> — Zero-Code-Access, Cryptographically Verifiable Multi-Model Security Attestation Platform.
           </div>
           <div className="mono" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <a
+              href="/stack-coverage"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/stack-coverage");
+              }}
+            >
+              Stack Heatmap
+            </a>
+            <a
+              href="/buyer-guide"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/buyer-guide");
+              }}
+            >
+              Buyer Guide
+            </a>
             <a href="/start.md" target="_blank" rel="noreferrer">
               AI Instructions (/start.md)
             </a>
