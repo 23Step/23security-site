@@ -384,15 +384,31 @@ async function main(): Promise<void> {
   const root = process.cwd();
   const kid = "23sec-ed25519-2026-v1";
 
-  // Generate real Ed25519 keypair so every attestation in the static site passes real Web Crypto verification
-  const kp = (await subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"])) as CryptoKeyPair;
-  const pubJwk = await subtle.exportKey("jwk", kp.publicKey);
+  // Use provided Ed25519 signing keypair when syncing with live platform JWKS, otherwise generate fresh keypair
+  let signingKey: CryptoKey;
+  let pubX: string;
+  if (process.env.SEED_PRIVATE_KEY_JWK) {
+    const privJwk = JSON.parse(process.env.SEED_PRIVATE_KEY_JWK) as JsonWebKey;
+    signingKey = await subtle.importKey(
+      "jwk",
+      { kty: "OKP", crv: "Ed25519", x: privJwk.x, d: privJwk.d, ext: true },
+      { name: "Ed25519" },
+      false,
+      ["sign"],
+    );
+    pubX = privJwk.x!;
+  } else {
+    const kp = (await subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"])) as CryptoKeyPair;
+    signingKey = kp.privateKey;
+    const pubJwk = await subtle.exportKey("jwk", kp.publicKey);
+    pubX = pubJwk.x!;
+  }
   const jwksDoc = {
     keys: [
       {
         kty: "OKP" as const,
         crv: "Ed25519" as const,
-        x: pubJwk.x!,
+        x: pubX,
         kid,
         use: "sig" as const,
         alg: "EdDSA" as const,
@@ -496,7 +512,7 @@ async function main(): Promise<void> {
         const canonical = canonicalJson(payload);
         const payloadBytes = new TextEncoder().encode(canonical);
         const digestHex = bytesToHex(await subtle.digest("SHA-256", payloadBytes));
-        const sigBuf = await subtle.sign("Ed25519", kp.privateKey, payloadBytes);
+        const sigBuf = await subtle.sign("Ed25519", signingKey, payloadBytes);
 
         bundles.push({
           bundleVersion: "23sec.signed-bundle.v1" as const,

@@ -76,7 +76,7 @@
             "attestedAt": "2026-11-04T19:00:00.000Z"
           },
           "payloadSha256": "sha256:3e752aaa69efd5b76ee008dbc4c74d589c4eedce28b973d7366b2a2ba3d5d562",
-          "signature": "liWDFPxf46i0qbRANpgmcujbkxh6Fdhkp8b_17J08qOy25l9ePb-nnIev6fWanbXfmCFkUuy8BmX-1XGF_PSDQ"
+          "signature": "iQoCw9YQRlMmpOMI1JiAquQLQkO_IpqBb8ygdPnw9HLnK0eG0U_lO21b_rQ9vNwTIlDQWYuldY2M5GLOA_K6Bg"
         },
         {
           "bundleVersion": "23sec.signed-bundle.v1",
@@ -135,7 +135,7 @@
             "attestedAt": "2026-11-04T19:00:00.000Z"
           },
           "payloadSha256": "sha256:6fbc5b87b2e30a938d70ad7845475bb66b157e9e726a9b39643f240859738404",
-          "signature": "uH8M4fpk-CQe67YHTEaMWXpvZSXBlx7FU_kys1prX-V1oCZ4zDdzCyqft6rpuFWHMnwxGWF_zdgZnYl-QlM6CQ"
+          "signature": "Egzmy1bU0pi9czib7xSYDJcDiymr-yWIxfxnKY3cU8dsjwkboR3O6Uz6J43TSAZTiTAQBNns6qe9DZaD2C-PCA"
         },
         {
           "bundleVersion": "23sec.signed-bundle.v1",
@@ -194,7 +194,7 @@
             "attestedAt": "2026-11-04T19:00:00.000Z"
           },
           "payloadSha256": "sha256:a3c2c689a1a338465376e1b464c4206eb66ef4758af8c63bb62cd3e19e28fa01",
-          "signature": "biV4w7MUyDRJg-PO0E1CxzEtW4Pqyrj218LuJuDqDo1_NwHPw-6VZLAGS0oobIXEx6In7OBzoeZ4mPAas_TQDw"
+          "signature": "x3U51bF6NW44ghGQMr9pAmN4_VVn4VoTrggzQDtr5MqYWAtHUJ5flDooNrrJh3xmbEfm3T-PjU6GNFYukrCUAg"
         }
       ]
     },
@@ -276,7 +276,7 @@
             "attestedAt": "2026-12-19T21:30:00.000Z"
           },
           "payloadSha256": "sha256:558ec2ef229116905219464060059a97d44c872ba37db64c9971fed5707ca8e3",
-          "signature": "ds58Ly8U-gZkcxFOpmiHPYxbldkcu7oo5006c-icxeNZlDWrCFDyKoqr9JJMfBwmYJf4Y_GwC34t2ng5IXsZAQ"
+          "signature": "pz7wl5pnxWa5Oc7o2fvChCTpYwpypaQvkaLHWGW_nutS0m0yl0NUDCK4Mq1w8WlFO1GF2_nQAWQL_kFnmo2tDg"
         },
         {
           "bundleVersion": "23sec.signed-bundle.v1",
@@ -340,7 +340,7 @@
             "attestedAt": "2026-12-19T21:30:00.000Z"
           },
           "payloadSha256": "sha256:d123201ee0046fce010568fb526122b16fbcc49763acce51551c2f5756f52d90",
-          "signature": "Z5ngyXmXGJBetxVVCsvHXTcHjRj_omObZ4Duv0C4tWJlodc0IdXjnFkI0R_bO5C0na4Q4i67eMlJR3_ud6CcCg"
+          "signature": "mtwE8NEJ0NPWBExRqP8iIzICNSTaMM41RhdPv2m4QOSszDChjORNqPUvT_mLdQVXJYodNPuvZFezhzJKUXR2DA"
         },
         {
           "bundleVersion": "23sec.signed-bundle.v1",
@@ -404,7 +404,7 @@
             "attestedAt": "2026-12-19T21:30:00.000Z"
           },
           "payloadSha256": "sha256:7d8becff3883051c0dbbf46b03a98a15df727d236cb88193f19d1a9f9846a0c3",
-          "signature": "hj8r3FatUB7TY8gb3UKEH3AckiVicHfBH7VgC8l_D8yP0fe2soChvxfu7wjngQ7p3i_faIcm7ihtKEjqJcBmAg"
+          "signature": "eRpdv20nqrSY0Flw-Dny7BIvBXClW9gicW4-mEyuq_miVNYFM9jKuADFeK1zJI4sbL43jqTattCmDTzVyt9-Bw"
         }
       ]
     }

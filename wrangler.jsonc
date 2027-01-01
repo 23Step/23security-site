@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "23security-site",
+  "account_id": "71cb0544ced92f2608d5ab80b0677d19",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-31",
   "compatibility_flags": ["nodejs_compat"],
