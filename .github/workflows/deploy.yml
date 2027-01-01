@@ -1,0 +1,119 @@
+name: Auto-Deploy 23Security.io (Cloudflare Workers)
+
+# =============================================================================
+# Security Architecture (Public Repo with Gated Customer Profile PRs):
+#   - `validate` runs on pull requests and pushes with ZERO Cloudflare secrets.
+#   - `deploy` runs ONLY on pushes to `main` (or manual dispatch on `main`)
+#     after `validate` passes, using a scoped Account API Token stored in the
+#     `CLOUDFLARE_API_TOKEN` repository secret.
+#
+# Required Cloudflare Account API Token permissions (account 71cb0544ced92f2608d5ab80b0677d19):
+#   - Workers: Editor (scoped to Worker `23security-site` or Workers product)
+#   - Zone -> Workers Routes: Write (scoped to `23security.io`, if routes change)
+# =============================================================================
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run build, tests, and wrangler deploy --dry-run without publishing
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Typecheck, Test, Build & Wrangler Dry-Run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck app and Worker
+        run: |
+          npm run typecheck
+          npx tsc -p tsconfig.worker.json --noEmit
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build and dry-run Cloudflare Worker bundle
+        env:
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_HIDE_BANNER: "true"
+        run: npm run deploy:dry-run
+
+  deploy:
+    name: Deploy to 23security.io (Cloudflare Workers)
+    needs: validate
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-23security-site
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Deploy Worker & Static Assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" ]]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret. Create a scoped Cloudflare Account API Token (Workers Editor + Workers Routes Write on 23security.io) and run: gh secret set CLOUDFLARE_API_TOKEN --repo 23Step/23security-site" >&2
+            exit 1
+          fi
+          npm run deploy
+
+      - name: Smoke-check live 23security.io endpoints
+        run: |
+          set -euo pipefail
+          for endpoint in \
+            "https://23security.io/" \
+            "https://23security.io/start" \
+            "https://23security.io/stack-coverage" \
+            "https://23security.io/buyer-guide" \
+            "https://23security.io/llms.txt" \
+            "https://23security.io/.well-known/23sec-jwks.json"; do
+            echo "Checking ${endpoint}..."
+            curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 "${endpoint}" > /dev/null
+          done
