@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Bot,
+  CalendarClock,
   Check,
   Copy,
   CreditCard,
@@ -11,23 +12,30 @@ import {
   Globe,
   Link2,
   Lock,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   Terminal,
+  Zap,
 } from "lucide-react";
 import profilesCatalogRaw from "../data/profiles-catalog.json";
 import { ACCREDITATION_GUIDE } from "../data/accreditationGuide";
 import { AccreditationAdvisor } from "../components/AccreditationAdvisor";
 import { InfoTip, Tooltip } from "../components/Tooltip";
 import {
+  CADENCE_SPECS,
+  PLATFORM_API_ORIGIN,
   STRIPE_PAYMENT_LINK_URL,
   buildDynamicStartMdUrl,
   buildWorkflowYaml,
   generateDynamicAiInstructions,
+  sanitizeCadence,
   sanitizeModels,
   sanitizeProfiles,
+  sanitizeRepo,
   sanitizeSlug,
   type AiInstructionFormat,
+  type RunCadence,
   type VisibilityMode,
 } from "../lib/aiInstructions";
 import type { TestingProfileCatalogEntry } from "../types";
@@ -104,13 +112,28 @@ function readInitialConfigFromUrl() {
 
   const visibility: VisibilityMode =
     params.get("visibility") === "invite_only" ? "invite_only" : "public";
+  const cadence: RunCadence = sanitizeCadence(params.get("cadence"));
+  const skipIfNoChanges = params.get("skip_unchanged") === "1";
+  const skipIfNoCredits = params.get("skip_no_credits") === "1";
+  const repository = sanitizeRepo(params.get("repo"));
   const require23Pass = params.get("require_23pass") === "1";
 
   const rawFmt = params.get("format");
   const format: AiInstructionFormat =
     rawFmt === "agents" || rawFmt === "cursor" ? rawFmt : "prompt";
 
-  return { companySlug, profiles, models, visibility, require23Pass, format };
+  return {
+    companySlug,
+    repository,
+    profiles,
+    models,
+    visibility,
+    cadence,
+    skipIfNoChanges,
+    skipIfNoCredits,
+    require23Pass,
+    format,
+  };
 }
 
 interface StartAuditPageProps {
@@ -120,66 +143,187 @@ interface StartAuditPageProps {
 export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
   const initial = useMemo(() => readInitialConfigFromUrl(), []);
   const [companySlug, setCompanySlug] = useState(initial.companySlug);
+  const [githubRepo, setGithubRepo] = useState(initial.repository);
   const [selectedProfiles, setSelectedProfiles] = useState<string[]>(initial.profiles);
   const [selectedModels, setSelectedModels] = useState<string[]>(initial.models);
   const [visibility, setVisibility] = useState<VisibilityMode>(initial.visibility);
+  const [cadence, setCadence] = useState<RunCadence>(initial.cadence);
+  const [skipIfNoChanges, setSkipIfNoChanges] = useState(initial.skipIfNoChanges);
+  const [skipIfNoCredits, setSkipIfNoCredits] = useState(initial.skipIfNoCredits);
   const [require23Pass, setRequire23Pass] = useState(initial.require23Pass);
   const [includeBadges, setIncludeBadges] = useState(true);
   const [aiFormat, setAiFormat] = useState<AiInstructionFormat>(initial.format);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  // Automated Billing (Recurring Subscription & Off-Session Auto-Top-Up) form state
+  const [billingTab, setBillingTab] = useState<"subscription" | "autotopup">("subscription");
+  const [subCadence, setSubCadence] = useState<"daily" | "weekly" | "monthly">(
+    initial.cadence === "manual" ? "monthly" : initial.cadence,
+  );
+  const [creditsPerCycle, setCreditsPerCycle] = useState(1);
+  const [subAutoTopUpFallback, setSubAutoTopUpFallback] = useState(true);
+  const [autoTopUpThreshold, setAutoTopUpThreshold] = useState(0);
+  const [autoTopUpQuantity, setAutoTopUpQuantity] = useState(2);
+  const [billingBusy, setBillingBusy] = useState(false);
+  const [billingError, setBillingError] = useState<string | null>(null);
+
   const [paymentStatus, setPaymentStatus] = useState<{
-    state: "idle" | "checking" | "credited" | "pending";
+    state: "idle" | "checking" | "credited" | "subscribed" | "autotopup" | "pending";
     githubRepository?: string;
     creditsAdded?: number;
     remainingCredits?: number;
+    cadence?: string;
+    creditsPerCycle?: number;
+    autoTopUpQuantity?: number;
   }>({ state: "idle" });
 
-  // Detect return from Stripe Payment Link (?paid=1&session_id=cs_...) and confirm OIDC repo credit
+  // Detect return from Stripe Checkout (?paid=1, ?subscribed=1, or ?autotopup=1)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("paid") !== "1") return;
+    const isPaid = params.get("paid") === "1";
+    const isSubscribed = params.get("subscribed") === "1";
+    const isAutoTopUp = params.get("autotopup") === "1";
+    if (!isPaid && !isSubscribed && !isAutoTopUp) return;
+
     const sessionId = params.get("session_id");
     if (!sessionId) {
-      setPaymentStatus({ state: "credited" });
+      setPaymentStatus({
+        state: isSubscribed ? "subscribed" : isAutoTopUp ? "autotopup" : "credited",
+      });
       return;
     }
+
     let cancelled = false;
     setPaymentStatus({ state: "checking" });
-    fetch(`https://api.23security.io/api/v1/billing/credits/status?session_id=${encodeURIComponent(sessionId)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then(
-        (
-          data: {
-            credited?: boolean;
-            githubRepository?: string;
-            companySlug?: string;
-            creditsAdded?: number;
-            remainingCredits?: number;
-          } | null,
-        ) => {
-          if (cancelled) return;
-          if (data?.credited) {
-            setPaymentStatus({
-              state: "credited",
-              githubRepository: data.githubRepository,
-              creditsAdded: data.creditsAdded,
-              remainingCredits: data.remainingCredits,
-            });
-            if (data.companySlug) {
-              setCompanySlug(data.companySlug);
+
+    if (isSubscribed || isAutoTopUp) {
+      fetch(`${PLATFORM_API_ORIGIN}/api/v1/billing/subscriptions/status?session_id=${encodeURIComponent(sessionId)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then(
+          (
+            data: {
+              configured?: boolean;
+              githubRepository?: string | null;
+              companySlug?: string | null;
+              remainingCredits?: number;
+              subscription?: {
+                cadence?: string;
+                creditsPerCycle?: number;
+                autoTopUpQuantity?: number;
+              } | null;
+            } | null,
+          ) => {
+            if (cancelled) return;
+            if (data?.configured) {
+              setPaymentStatus({
+                state: isAutoTopUp ? "autotopup" : "subscribed",
+                githubRepository: data.githubRepository ?? undefined,
+                remainingCredits: data.remainingCredits,
+                cadence: data.subscription?.cadence,
+                creditsPerCycle: data.subscription?.creditsPerCycle,
+                autoTopUpQuantity: data.subscription?.autoTopUpQuantity,
+              });
+              if (data.companySlug) setCompanySlug(data.companySlug);
+              if (data.githubRepository) setGithubRepo(data.githubRepository);
+            } else {
+              setPaymentStatus({ state: "pending" });
             }
-          } else {
-            setPaymentStatus({ state: "pending" });
-          }
-        },
-      )
-      .catch(() => {
-        if (!cancelled) setPaymentStatus({ state: "pending" });
-      });
+          },
+        )
+        .catch(() => {
+          if (!cancelled) setPaymentStatus({ state: "pending" });
+        });
+    } else {
+      fetch(`${PLATFORM_API_ORIGIN}/api/v1/billing/credits/status?session_id=${encodeURIComponent(sessionId)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then(
+          (
+            data: {
+              credited?: boolean;
+              githubRepository?: string;
+              companySlug?: string;
+              creditsAdded?: number;
+              remainingCredits?: number;
+            } | null,
+          ) => {
+            if (cancelled) return;
+            if (data?.credited) {
+              setPaymentStatus({
+                state: "credited",
+                githubRepository: data.githubRepository,
+                creditsAdded: data.creditsAdded,
+                remainingCredits: data.remainingCredits,
+              });
+              if (data.companySlug) setCompanySlug(data.companySlug);
+              if (data.githubRepository) setGithubRepo(data.githubRepository);
+            } else {
+              setPaymentStatus({ state: "pending" });
+            }
+          },
+        )
+        .catch(() => {
+          if (!cancelled) setPaymentStatus({ state: "pending" });
+        });
+    }
+
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const handleSelectCadence = (next: RunCadence) => {
+    setCadence(next);
+    if (next !== "manual") {
+      setSubCadence(next);
+    }
+  };
+
+  const launchAutomatedBillingCheckout = async () => {
+    const cleanRepo = sanitizeRepo(githubRepo);
+    if (!cleanRepo) {
+      setBillingError('Enter a valid GitHub repository in "owner/repo" format (e.g. 23Step/23Pass).');
+      return;
+    }
+    setBillingError(null);
+    setBillingBusy(true);
+    try {
+      const endpoint =
+        billingTab === "subscription"
+          ? `${PLATFORM_API_ORIGIN}/api/v1/billing/subscriptions/checkout`
+          : `${PLATFORM_API_ORIGIN}/api/v1/billing/auto-topup/setup`;
+      const payload =
+        billingTab === "subscription"
+          ? {
+              githubRepo: cleanRepo,
+              companySlug: sanitizeSlug(companySlug),
+              cadence: subCadence,
+              creditsPerCycle,
+              autoTopUpEnabled: subAutoTopUpFallback,
+              autoTopUpThreshold,
+              autoTopUpQuantity,
+            }
+          : {
+              githubRepo: cleanRepo,
+              companySlug: sanitizeSlug(companySlug),
+              threshold: autoTopUpThreshold,
+              quantity: autoTopUpQuantity,
+            };
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as { checkoutUrl?: string; error?: string };
+      if (!res.ok || !data.checkoutUrl) {
+        throw new Error(data.error ?? `Checkout failed (HTTP ${res.status})`);
+      }
+      window.location.assign(data.checkoutUrl);
+    } catch (err) {
+      setBillingError(err instanceof Error ? err.message : "Unable to start Stripe Checkout.");
+      setBillingBusy(false);
+    }
+  };
 
   const toggleProfile = (id: string) => {
     setSelectedProfiles((prev) =>
@@ -207,8 +351,11 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
         companySlug: companySlug || "acme-corp",
         profiles: selectedProfiles,
         models: selectedModels,
+        cadence,
+        skipIfNoChanges,
+        skipIfNoCredits,
       }),
-    [companySlug, selectedProfiles, selectedModels],
+    [companySlug, selectedProfiles, selectedModels, cadence, skipIfNoChanges, skipIfNoCredits],
   );
 
   const dynamicInstructions = useMemo(
@@ -216,16 +363,32 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
       generateDynamicAiInstructions(
         {
           companySlug: companySlug || "acme-corp",
+          repository: githubRepo || undefined,
           profiles: selectedProfiles,
           models: selectedModels,
           visibility,
+          cadence,
+          skipIfNoChanges,
+          skipIfNoCredits,
           require23Pass,
           includeBadges,
           format: aiFormat,
         },
         profilesCatalog,
       ),
-    [companySlug, selectedProfiles, selectedModels, visibility, require23Pass, includeBadges, aiFormat],
+    [
+      companySlug,
+      githubRepo,
+      selectedProfiles,
+      selectedModels,
+      visibility,
+      cadence,
+      skipIfNoChanges,
+      skipIfNoCredits,
+      require23Pass,
+      includeBadges,
+      aiFormat,
+    ],
   );
 
   const dynamicMdUrl = useMemo(
@@ -233,21 +396,42 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
       buildDynamicStartMdUrl(
         {
           companySlug: companySlug || "acme-corp",
+          repository: githubRepo || undefined,
           profiles: selectedProfiles,
           models: selectedModels,
           visibility,
+          cadence,
+          skipIfNoChanges,
+          skipIfNoCredits,
           require23Pass,
           format: aiFormat,
         },
         "https://23security.io",
       ),
-    [companySlug, selectedProfiles, selectedModels, visibility, require23Pass, aiFormat],
+    [
+      companySlug,
+      githubRepo,
+      selectedProfiles,
+      selectedModels,
+      visibility,
+      cadence,
+      skipIfNoChanges,
+      skipIfNoCredits,
+      require23Pass,
+      aiFormat,
+    ],
   );
 
-  // Keep /start URL query params synced for easy sharing (preserve paid/session_id return params if present)
+  // Keep /start URL query params synced for easy sharing (preserve Stripe return params if present)
   useEffect(() => {
     const current = new URLSearchParams(window.location.search);
-    if (current.get("paid") === "1") return;
+    if (
+      current.get("paid") === "1" ||
+      current.get("subscribed") === "1" ||
+      current.get("autotopup") === "1"
+    ) {
+      return;
+    }
     const u = new URL(dynamicMdUrl);
     const nextUrl = `/start${u.search}`;
     if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
@@ -351,6 +535,32 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
                 )}
               </>
             )}
+            {paymentStatus.state === "subscribed" && (
+              <>
+                <strong>✓ Recurring Subscription Active!</strong>{" "}
+                {paymentStatus.githubRepository ? (
+                  <>
+                    Configured <strong>{paymentStatus.cadence ?? "scheduled"}</strong> billing ({paymentStatus.creditsPerCycle ?? 1} credit(s)/cycle) for{" "}
+                    <code className="mono">{paymentStatus.githubRepository}</code> ({paymentStatus.remainingCredits ?? 0} credit(s) available).
+                  </>
+                ) : (
+                  <>Your recurring attestation subscription is active — cycle credits bind automatically via GitHub OIDC.</>
+                )}
+              </>
+            )}
+            {paymentStatus.state === "autotopup" && (
+              <>
+                <strong>✓ Off-Session Auto-Top-Up Enabled!</strong>{" "}
+                {paymentStatus.githubRepository ? (
+                  <>
+                    Saved card on file for <code className="mono">{paymentStatus.githubRepository}</code> — automatically refills{" "}
+                    <strong>{paymentStatus.autoTopUpQuantity ?? 1}</strong> credit(s) whenever credits run low.
+                  </>
+                ) : (
+                  <>Your card on file is configured for automatic credit refills during scheduled runs.</>
+                )}
+              </>
+            )}
             {paymentStatus.state === "pending" && (
               <>
                 <strong>✓ Stripe Checkout Complete!</strong> Your repository credit is syncing via Stripe webhook (usually 1–2 seconds). You can now add the workflow below and trigger your run.
@@ -433,6 +643,110 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
                 placeholder="acme-corp"
               />
             </Tooltip>
+          </div>
+
+          <div>
+            <div className="field-label">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                Run Cadence &amp; Schedule
+                <InfoTip
+                  label="Run Cadence and Schedule help"
+                  align="left"
+                  maxWidth={320}
+                  content={
+                    <>
+                      <span className="tip-title">Scheduled GitHub Actions Cadence</span>
+                      Run on-demand or automatically on a Daily, Weekly, or Monthly UTC schedule. Every run executes a zero-token-cost OIDC pre-flight credit check before invoking BYOK LLMs.
+                    </>
+                  }
+                />
+              </span>
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {(["manual", "daily", "weekly", "monthly"] as const).map((id, idx) => {
+                const spec = CADENCE_SPECS[id];
+                const active = cadence === id;
+                return (
+                  <Tooltip
+                    key={id}
+                    align={idx === 0 ? "left" : idx === 3 ? "right" : "center"}
+                    maxWidth={290}
+                    content={
+                      <>
+                        <span className="tip-title">
+                          {spec.label}{spec.cron ? ` (${spec.cron} UTC)` : ""}
+                        </span>
+                        {spec.summary}
+                      </>
+                    }
+                  >
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => handleSelectCadence(id)}
+                      style={{
+                        borderColor: active ? "rgba(56, 189, 248, 0.55)" : "var(--border-subtle)",
+                        background: active ? "rgba(56, 189, 248, 0.14)" : "var(--bg-surface-2)",
+                        color: active ? "#38bdf8" : "var(--text-secondary)",
+                      }}
+                    >
+                      <CalendarClock size={13} /> {spec.label}
+                    </button>
+                  </Tooltip>
+                );
+              })}
+            </div>
+
+            {cadence !== "manual" && (
+              <div
+                style={{
+                  marginTop: 10,
+                  padding: "10px 12px",
+                  borderRadius: 8,
+                  background: "rgba(56, 189, 248, 0.06)",
+                  border: "1px solid rgba(56, 189, 248, 0.2)",
+                  display: "grid",
+                  gap: 8,
+                }}
+              >
+                <div className="mono" style={{ fontSize: 11.5, color: "#7dd3fc" }}>
+                  {CADENCE_SPECS[cadence].scheduleComment} · cron: &quot;{CADENCE_SPECS[cadence].cron}&quot;
+                </div>
+                <label
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 7,
+                    fontSize: 12.5,
+                    color: "var(--text-secondary)",
+                    cursor: "pointer",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={skipIfNoChanges}
+                    onChange={(e) => setSkipIfNoChanges(e.target.checked)}
+                  />
+                  Skip scheduled run if no new commits in the last {CADENCE_SPECS[cadence].lookbackLabel}
+                </label>
+                <label
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 7,
+                    fontSize: 12.5,
+                    color: "var(--text-secondary)",
+                    cursor: "pointer",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={skipIfNoCredits}
+                    onChange={(e) => setSkipIfNoCredits(e.target.checked)}
+                  />
+                  Exit 0 cleanly during pre-flight if 0 credits remain (<code className="mono">skip_if_no_credits: true</code>)
+                </label>
+              </div>
+            )}
           </div>
 
           <div>
@@ -683,10 +997,229 @@ export function StartAuditPage({ onNavigate }: StartAuditPageProps) {
           </div>
           <pre className="code-block">{yaml}</pre>
           <div style={{ fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.5 }}>
-            <strong>Anti-Tampering Reminder:</strong> Do not fork or copy the reusable workflow into your own repo, and do not switch to a self-hosted runner — 23Security's OIDC gate cryptographically verifies both <code className="mono">runner_environment === "github-hosted"</code> and the exact pinned <code className="mono">23Step/23security-actions</code> workflow ref.
+            <strong>Anti-Tampering &amp; Pre-Flight Reminder:</strong> Do not fork or copy the reusable workflow into your own repo, and do not switch to a self-hosted runner — 23Security's OIDC gate cryptographically verifies both <code className="mono">runner_environment === "github-hosted"</code> and the exact pinned <code className="mono">23Step/23security-actions</code> workflow ref, and checks credit balance before calling any BYOK LLM.
           </div>
         </div>
       </div>
+
+      {/* Automated Billing: Recurring Subscriptions & Off-Session Auto-Top-Up */}
+      <section
+        className="card"
+        id="automated-billing"
+        style={{
+          marginBottom: 20,
+          borderColor: "rgba(16, 185, 129, 0.32)",
+          background:
+            "linear-gradient(180deg, rgba(16, 185, 129, 0.07) 0%, rgba(11, 17, 32, 0.96) 35%)",
+          display: "grid",
+          gap: 16,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            flexWrap: "wrap",
+            gap: 12,
+          }}
+        >
+          <div>
+            <div
+              className="mono"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: 11.5,
+                color: "#34d399",
+                marginBottom: 6,
+              }}
+            >
+              <RefreshCw size={13} /> AUTOMATED CADENCE BILLING · STRIPE SUBSCRIPTIONS &amp; AUTO-TOP-UP
+            </div>
+            <h2 style={{ margin: 0, fontSize: 19 }}>
+              Keep Scheduled Runs Funded Automatically
+            </h2>
+            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--text-secondary)", maxWidth: 780, lineHeight: 1.5 }}>
+              Pair your scheduled workflow with a recurring Daily, Weekly, or Monthly Stripe Subscription (credits mint automatically on every paid cycle) or save a card for off-session Auto-Top-Up so scheduled runs never halt on zero credits.
+            </p>
+          </div>
+
+          <div style={{ display: "flex", gap: 8 }}>
+            <button
+              className="btn btn-sm"
+              onClick={() => setBillingTab("subscription")}
+              style={{
+                borderColor: billingTab === "subscription" ? "rgba(16, 185, 129, 0.55)" : "var(--border-subtle)",
+                background: billingTab === "subscription" ? "rgba(16, 185, 129, 0.16)" : "var(--bg-surface-2)",
+                color: billingTab === "subscription" ? "#34d399" : "var(--text-secondary)",
+              }}
+            >
+              <RefreshCw size={13} /> Recurring Subscription
+            </button>
+            <button
+              className="btn btn-sm"
+              onClick={() => setBillingTab("autotopup")}
+              style={{
+                borderColor: billingTab === "autotopup" ? "rgba(56, 189, 248, 0.55)" : "var(--border-subtle)",
+                background: billingTab === "autotopup" ? "rgba(56, 189, 248, 0.16)" : "var(--bg-surface-2)",
+                color: billingTab === "autotopup" ? "#38bdf8" : "var(--text-secondary)",
+              }}
+            >
+              <Zap size={13} /> Auto-Top-Up Card
+            </button>
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: 12,
+            alignItems: "end",
+          }}
+        >
+          <div>
+            <div className="field-label">GitHub Repository (OIDC Identity)</div>
+            <input
+              className="input mono"
+              value={githubRepo}
+              onChange={(e) => setGithubRepo(e.target.value.trim())}
+              placeholder="owner/repo (e.g. 23Step/23Pass)"
+            />
+          </div>
+
+          {billingTab === "subscription" ? (
+            <>
+              <div>
+                <div className="field-label">Billing Interval</div>
+                <div style={{ display: "flex", gap: 6 }}>
+                  {(["monthly", "weekly", "daily"] as const).map((interval) => {
+                    const active = subCadence === interval;
+                    return (
+                      <button
+                        key={interval}
+                        className="btn btn-sm"
+                        onClick={() => setSubCadence(interval)}
+                        style={{
+                          flex: 1,
+                          borderColor: active ? "rgba(16, 185, 129, 0.55)" : "var(--border-subtle)",
+                          background: active ? "rgba(16, 185, 129, 0.16)" : "var(--bg-surface-2)",
+                          color: active ? "#34d399" : "var(--text-secondary)",
+                        }}
+                      >
+                        {interval.charAt(0).toUpperCase() + interval.slice(1)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="field-label">Credits per Cycle ($100 USD each)</div>
+                <input
+                  className="input mono"
+                  type="number"
+                  min={1}
+                  max={31}
+                  value={creditsPerCycle}
+                  onChange={(e) =>
+                    setCreditsPerCycle(Math.min(31, Math.max(1, Number.parseInt(e.target.value || "1", 10) || 1)))
+                  }
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <div className="field-label">Refill Trigger Threshold (credits)</div>
+                <input
+                  className="input mono"
+                  type="number"
+                  min={0}
+                  max={20}
+                  value={autoTopUpThreshold}
+                  onChange={(e) =>
+                    setAutoTopUpThreshold(Math.min(20, Math.max(0, Number.parseInt(e.target.value || "0", 10) || 0)))
+                  }
+                />
+              </div>
+
+              <div>
+                <div className="field-label">Credits Added per Refill ($100 USD each)</div>
+                <input
+                  className="input mono"
+                  type="number"
+                  min={1}
+                  max={20}
+                  value={autoTopUpQuantity}
+                  onChange={(e) =>
+                    setAutoTopUpQuantity(Math.min(20, Math.max(1, Number.parseInt(e.target.value || "1", 10) || 1)))
+                  }
+                />
+              </div>
+            </>
+          )}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 12,
+          }}
+        >
+          <div style={{ fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.5 }}>
+            {billingTab === "subscription" ? (
+              <label style={{ display: "inline-flex", alignItems: "center", gap: 7, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={subAutoTopUpFallback}
+                  onChange={(e) => setSubAutoTopUpFallback(e.target.checked)}
+                />
+                Enable automatic off-session top-up fallback if ad-hoc runs exceed cycle credits
+              </label>
+            ) : (
+              <span>
+                Charges <strong className="mono">${(autoTopUpQuantity * 100).toLocaleString()} USD</strong> off-session only when a run executes with{" "}
+                {autoTopUpThreshold === 0 ? "0 credits remaining" : `fewer than ${autoTopUpThreshold} credit(s) left`}.
+              </span>
+            )}
+          </div>
+
+          <button
+            className="btn btn-primary"
+            disabled={billingBusy}
+            onClick={() => void launchAutomatedBillingCheckout()}
+          >
+            {billingTab === "subscription" ? <RefreshCw size={15} /> : <Zap size={15} />}
+            {billingBusy
+              ? "Opening Stripe Checkout…"
+              : billingTab === "subscription"
+                ? `Start ${subCadence.charAt(0).toUpperCase() + subCadence.slice(1)} Subscription ($${(creditsPerCycle * 100).toLocaleString()} USD)`
+                : "Configure Auto-Top-Up Card ($0 Today)"}
+            <ExternalLink size={13} />
+          </button>
+        </div>
+
+        {billingError && (
+          <div
+            style={{
+              padding: "9px 12px",
+              borderRadius: 8,
+              background: "rgba(239, 68, 68, 0.12)",
+              border: "1px solid rgba(239, 68, 68, 0.35)",
+              color: "#fca5a5",
+              fontSize: 12.5,
+            }}
+          >
+            {billingError}
+          </div>
+        )}
+      </section>
 
       {/* Dynamic AI Coding Agent Instructions Studio */}
       <section

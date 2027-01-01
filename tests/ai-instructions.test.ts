@@ -105,5 +105,63 @@ describe("23security-site dynamic AI instructions generator", () => {
     const llms = generateLlmsTxt(catalog);
     expect(llms).toContain("https://23security.io/start.md");
     expect(llms).toContain("owasp-llm-agentic");
+    expect(llms).toContain("/api/v1/attestations/preflight");
+    expect(llms).toContain("/api/v1/billing/subscriptions/checkout");
+    expect(llms).toContain("/api/v1/billing/auto-topup/setup");
+  });
+
+  it("generates scheduled daily/weekly/monthly workflows with safe commit-change guard and skip_if_no_credits", () => {
+    const weeklyWithGuard = generateDynamicAiInstructions(
+      {
+        companySlug: "23pass",
+        repository: "23Step/23Pass",
+        profiles: ["crest", "soc2-type2"],
+        models: ["gemini-neon xhard", "opus 5.6 max"],
+        visibility: "public",
+        cadence: "weekly",
+        skipIfNoChanges: true,
+        skipIfNoCredits: true,
+        format: "prompt",
+      },
+      catalog,
+    );
+
+    expect(weeklyWithGuard).toContain('cron: "17 3 * * 1"');
+    expect(weeklyWithGuard).toContain("check_changes:");
+    expect(weeklyWithGuard).toContain("needs: check_changes");
+    expect(weeklyWithGuard).toContain("if: needs.check_changes.outputs.should_run == 'true'");
+    expect(weeklyWithGuard).toContain("git log --since='7 days ago' --oneline -n 1");
+    expect(weeklyWithGuard).toContain("skip_if_no_credits: true");
+    // Ensure safe env var usage (no expression injection inside bash run block)
+    expect(weeklyWithGuard).toContain('"${GITHUB_EVENT_NAME}"');
+    expect(weeklyWithGuard).not.toContain('"${{ github.event_name }}"');
+
+    const dailyUrl = buildDynamicStartMdUrl({
+      companySlug: "23pass",
+      profiles: ["crest"],
+      models: ["gemini-neon xhard"],
+      visibility: "public",
+      cadence: "daily",
+      skipIfNoChanges: true,
+      skipIfNoCredits: true,
+    });
+    expect(dailyUrl).toContain("cadence=daily");
+    expect(dailyUrl).toContain("skip_unchanged=1");
+    expect(dailyUrl).toContain("skip_no_credits=1");
+
+    const monthlyMd = generateDynamicAiInstructions(
+      {
+        companySlug: "23pass",
+        profiles: ["crest"],
+        models: ["gemini-neon xhard"],
+        visibility: "public",
+        cadence: "monthly",
+        skipIfNoChanges: false,
+        format: "agents",
+      },
+      catalog,
+    );
+    expect(monthlyMd).toContain("17 3 1 * *");
+    expect(monthlyMd).not.toContain("check_changes:");
   });
 });

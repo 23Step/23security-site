@@ -1,5 +1,55 @@
 export type AiInstructionFormat = "prompt" | "agents" | "cursor";
 export type VisibilityMode = "public" | "invite_only";
+export type RunCadence = "manual" | "daily" | "weekly" | "monthly";
+
+export interface CadenceSpec {
+  readonly id: RunCadence;
+  readonly label: string;
+  readonly cron: string | null;
+  readonly scheduleComment: string | null;
+  readonly sinceArg: string | null;
+  readonly lookbackLabel: string | null;
+  readonly summary: string;
+}
+
+export const CADENCE_SPECS: Readonly<Record<RunCadence, CadenceSpec>> = Object.freeze({
+  manual: {
+    id: "manual",
+    label: "Manual",
+    cron: null,
+    scheduleComment: null,
+    sinceArg: null,
+    lookbackLabel: null,
+    summary: "On-demand only via workflow_dispatch (GitHub UI or gh workflow run).",
+  },
+  daily: {
+    id: "daily",
+    label: "Daily",
+    cron: "17 3 * * *",
+    scheduleComment: "Daily — every day at 03:17 UTC",
+    sinceArg: "24 hours ago",
+    lookbackLabel: "24 hours",
+    summary: "Runs every day at 03:17 UTC on the default branch (non-:00 minute avoids GitHub cron congestion).",
+  },
+  weekly: {
+    id: "weekly",
+    label: "Weekly",
+    cron: "17 3 * * 1",
+    scheduleComment: "Weekly — every Monday at 03:17 UTC",
+    sinceArg: "7 days ago",
+    lookbackLabel: "7 days",
+    summary: "Runs every Monday at 03:17 UTC on the default branch (~4–5 runs/month).",
+  },
+  monthly: {
+    id: "monthly",
+    label: "Monthly",
+    cron: "17 3 1 * *",
+    scheduleComment: "Monthly — 1st of each month at 03:17 UTC",
+    sinceArg: "31 days ago",
+    lookbackLabel: "31 days",
+    summary: "Runs on the 1st of each month at 03:17 UTC on the default branch (1 run/month).",
+  },
+});
 
 export interface DynamicAiConfig {
   companySlug: string;
@@ -7,6 +57,9 @@ export interface DynamicAiConfig {
   profiles: string[];
   models: string[];
   visibility: VisibilityMode;
+  cadence?: RunCadence;
+  skipIfNoChanges?: boolean;
+  skipIfNoCredits?: boolean;
   require23Pass?: boolean;
   includeBadges?: boolean;
   format?: AiInstructionFormat;
@@ -21,6 +74,7 @@ export interface ProfileDigestInfo {
 }
 
 export const STRIPE_PAYMENT_LINK_URL = "https://buy.stripe.com/9B6bIU2F8aOl4rEazSfjG00";
+export const PLATFORM_API_ORIGIN = "https://api.23security.io";
 
 const APPROVED_MODELS = [
   { id: "gemini-neon xhard", scoreId: "23Sec-V1.0-Gemini", secret: "GEMINI_API_KEY" },
@@ -44,6 +98,14 @@ export function sanitizeRepo(raw: string | null | undefined): string {
     return trimmed;
   }
   return "";
+}
+
+export function sanitizeCadence(raw: string | null | undefined): RunCadence {
+  const clean = (raw ?? "").trim().toLowerCase();
+  if (clean === "daily" || clean === "weekly" || clean === "monthly") {
+    return clean;
+  }
+  return "manual";
 }
 
 export function sanitizeModels(raw: readonly string[]): string[] {
@@ -80,27 +142,88 @@ export function buildWorkflowYaml(config: {
   companySlug: string;
   profiles: readonly string[];
   models: readonly string[];
+  cadence?: RunCadence;
+  skipIfNoChanges?: boolean;
+  skipIfNoCredits?: boolean;
 }): string {
   const slug = sanitizeSlug(config.companySlug);
   const models = sanitizeModels(config.models);
+  const cadence = sanitizeCadence(config.cadence);
+  const spec = CADENCE_SPECS[cadence];
+  const useChangeGuard = cadence !== "manual" && Boolean(config.skipIfNoChanges);
+  const skipIfNoCredits = Boolean(config.skipIfNoCredits);
   const activeSecrets = APPROVED_MODELS.filter((m) => models.includes(m.id));
 
   const secretLines = activeSecrets.map((m) => `      ${m.secret}: \${{ secrets.${m.secret} }}`);
+  const triggerLines = [
+    "on:",
+    "  workflow_dispatch:",
+    ...(spec.cron
+      ? [
+          "  schedule:",
+          `    # ${spec.scheduleComment}`,
+          `    - cron: "${spec.cron}"`,
+        ]
+      : []),
+  ];
+
+  const withLines = [
+    `      company_slug: ${slug}`,
+    `      profiles: "${config.profiles.join(",")}"`,
+    `      models: "${models.join(",")}"`,
+    ...(skipIfNoCredits ? ["      skip_if_no_credits: true"] : []),
+  ];
+
+  const changeGuardJob = useChangeGuard
+    ? `  check_changes:
+    name: Check for New Commits
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      should_run: \${{ steps.diff.outputs.should_run }}
+    steps:
+      - name: Check Recent Commit History
+        if: github.event_name == 'schedule'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 0
+      - name: Decide Whether to Run Attestation
+        id: diff
+        shell: bash
+        run: |
+          if [ "\${GITHUB_EVENT_NAME}" != "schedule" ]; then
+            echo "should_run=true" >> "\$GITHUB_OUTPUT"
+          elif [ -n "\$(git log --since='${spec.sinceArg}' --oneline -n 1)" ]; then
+            echo "should_run=true" >> "\$GITHUB_OUTPUT"
+          else
+            echo "No new commits in the last ${spec.lookbackLabel} — skipping scheduled attestation."
+            echo "should_run=false" >> "\$GITHUB_OUTPUT"
+          fi
+
+`
+    : "";
+
+  const attestGateLines = useChangeGuard
+    ? [
+        "    needs: check_changes",
+        "    if: needs.check_changes.outputs.should_run == 'true'",
+      ]
+    : [];
 
   return `name: 23Security Cryptographic Attestation
-on:
-  workflow_dispatch:
+${triggerLines.join("\n")}
 
 jobs:
-  attest:
-    uses: 23Step/23security-actions/.github/workflows/23sec-attest.yml@v1.0.0
+${changeGuardJob}  attest:
+${attestGateLines.length > 0 ? `${attestGateLines.join("\n")}\n` : ""}    uses: 23Step/23security-actions/.github/workflows/23sec-attest.yml@v1.0.0
     permissions:
       contents: read
       id-token: write
     with:
-      company_slug: ${slug}
-      profiles: "${config.profiles.join(",")}"
-      models: "${models.join(",")}"
+${withLines.join("\n")}
     secrets:
 ${secretLines.join("\n")}`;
 }
@@ -118,6 +241,16 @@ export function buildDynamicStartMdUrl(
   params.set("profiles", config.profiles.join(","));
   params.set("models", sanitizeModels(config.models).join(","));
   params.set("visibility", config.visibility);
+  const cadence = sanitizeCadence(config.cadence);
+  if (cadence !== "manual") {
+    params.set("cadence", cadence);
+    if (config.skipIfNoChanges) {
+      params.set("skip_unchanged", "1");
+    }
+  }
+  if (config.skipIfNoCredits) {
+    params.set("skip_no_credits", "1");
+  }
   if (config.visibility === "invite_only" && config.require23Pass) {
     params.set("require_23pass", "1");
   }
@@ -135,6 +268,10 @@ export function generateDynamicAiInstructions(
   const repo = sanitizeRepo(config.repository);
   const models = sanitizeModels(config.models);
   const profiles = sanitizeProfiles(config.profiles, catalog);
+  const cadence = sanitizeCadence(config.cadence);
+  const cadenceSpec = CADENCE_SPECS[cadence];
+  const skipIfNoChanges = cadence !== "manual" && Boolean(config.skipIfNoChanges);
+  const skipIfNoCredits = Boolean(config.skipIfNoCredits);
   const activeModels = APPROVED_MODELS.filter((m) => models.includes(m.id));
   const format = config.format ?? "prompt";
   const includeBadges = config.includeBadges ?? config.visibility === "public";
@@ -143,6 +280,9 @@ export function generateDynamicAiInstructions(
     companySlug: slug,
     profiles: profiles.map((p) => p.id),
     models,
+    cadence,
+    skipIfNoChanges,
+    skipIfNoCredits,
   });
 
   const secretList = activeModels.map((m) => m.secret);
@@ -152,6 +292,19 @@ export function generateDynamicAiInstructions(
   const modelLines = activeModels
     .map((m) => `- \`${m.id}\` → independent score \`${m.scoreId}\` (BYOK secret: \`${m.secret}\`)`)
     .join("\n");
+
+  const cadenceLine =
+    cadence === "manual"
+      ? `- **Run Cadence:** Manual (\`workflow_dispatch\`). Pre-flight OIDC credit check always verifies credits before calling BYOK LLMs.`
+      : `- **Run Cadence:** **${cadenceSpec.label}** (\`${cadenceSpec.cron}\` UTC on default branch, plus manual \`workflow_dispatch\`).${
+          skipIfNoChanges
+            ? ` Includes a \`check_changes\` guard skipping scheduled runs when no commits landed in the last ${cadenceSpec.lookbackLabel}.`
+            : ""
+        }${
+          skipIfNoCredits
+            ? " Sets `skip_if_no_credits: true` so scheduled runs exit 0 cleanly with zero LLM tokens spent if credits hit 0."
+            : " Pre-flight OIDC credit check aborts before calling any BYOK LLM if credits hit 0."
+        }`;
 
   const ghRepoFlag = repo ? ` --repo ${repo}` : "";
   const visibilitySection =
@@ -189,6 +342,7 @@ Follow these strict invariants whenever configuring or updating 23Security attes
 4. **Never attempt to alter attested 23Sec scores.** Scores are immutable per model (${activeModels.map((m) => `\`${m.scoreId}\``).join(", ")}). Only non-attested branding may be edited via Gated PR to \`data/companies/${slug}/profile.json\` in \`23Step/23security-site\`.
 
 ## Target Configuration (\`${slug}\`)
+${cadenceLine}
 ${modelLines}
 
 ### Selected Testing Profiles (\`v1.0.0\`)
@@ -212,12 +366,14 @@ This repository uses **[23Security](https://23security.io)** for zero-code-acces
 ### Non-Negotiable Agent Guardrails
 - **Zero Code Access:** Do not send repository source code or BYOK API keys to \`api.23security.io\` directly; all evaluations execute strictly inside GitHub's \`ubuntu-latest\` hosted runner via \`23Step/23security-actions/.github/workflows/23sec-attest.yml@v1.0.0\`.
 - **Anti-Tampering:** Never fork the reusable workflow, never switch to \`self-hosted\`, and never set custom LLM base URL or proxy env vars.
+- **Pre-Flight Credit Guard:** The runner verifies OIDC & unused run credits via \`POST https://api.23security.io/api/v1/attestations/preflight\` *before* calling any BYOK LLM so empty balances spend zero LLM tokens.
 - **Independent Immutable Scores:** Do not average or overwrite ${activeModels.map((m) => `\`${m.scoreId}\``).join(", ")}. Publishing happens strictly when a human merges the Pull Request in \`23Step/23sec-compliance-${slug}\`.
 - **Profile-Only Site PRs:** To customize company branding on \`23security.io\`, open a PR modifying **only** \`data/companies/${slug}/profile.json\` (and optional sanitized \`public/logos/${slug}.(svg|png)\`) in \`23Step/23security-site\`.
 
 ### Active V1.0 Scope
 - **Company Slug:** \`${slug}\`${repo ? `\n- **Repository:** \`${repo}\`` : ""}
 - **Action Ref:** \`23Step/23security-actions/.github/workflows/23sec-attest.yml@v1.0.0\`
+${cadenceLine}
 - **Models:** ${activeModels.map((m) => `\`${m.id}\` (\`${m.scoreId}\`)`).join(", ")}
 - **Profiles:** ${profiles.map((p) => `\`${p.id}@v${p.version}\``).join(", ")}
 - **Required GitHub Secrets:** ${secretList.map((s) => `\`${s}\``).join(", ")}
@@ -247,21 +403,23 @@ Create (or update) \`.github/workflows/23security.yml\` with this exact pinned w
 ${yaml}
 \`\`\`
 
-## 3. Configured Models & Open-Source Prompt Profiles (\`v1.0.0\`)
+## 3. Configured Cadence, Models & Open-Source Prompt Profiles (\`v1.0.0\`)
+${cadenceLine}
+
 ### Approved V1.0 Frontier Models
 ${modelLines}
 
 ### Methodology-Aligned Profiles (Methodology-Aligned — Not Legal Human Certification)
 ${profileLines}
 
-## 4. Buy Run Credit (\$100 USD) & Configure BYOK GitHub Secrets
-1. **Buy run credit(s):** Purchase 1+ attestation run credit(s) (\$100 USD flat, incl. tax) at **${STRIPE_PAYMENT_LINK_URL}** and enter your GitHub repository (\`owner/repo\`). Credits are bound directly to your repository's signed GitHub OIDC identity and redeemed automatically when the workflow runs.
+## 4. Fund Run Credits (\$100 USD/run or Recurring Subscription / Auto-Top-Up) & Configure BYOK Secrets
+1. **Fund OIDC repo credits:** Purchase 1–20 one-time run credits (\$100 USD flat, incl. tax) at **${STRIPE_PAYMENT_LINK_URL}**, or configure a **recurring ${cadence !== "manual" ? `${cadenceSpec.label.toLowerCase()} ` : "daily/weekly/monthly "}Stripe subscription** or **off-session auto-top-up** at **https://23security.io/start#automated-billing**. Credits bind directly to your repository's signed GitHub OIDC identity, and the pre-flight check verifies credit availability before spending any BYOK LLM tokens.
 2. **Configure BYOK LLM secrets once:** Check existing secrets via \`gh secret list${ghRepoFlag}\`. Ask the user to set any missing BYOK key directly in GitHub Settings (or interactively via \`gh secret set <NAME>${ghRepoFlag}\` — never ask them to paste raw keys into chat):
 ${secretList.map((s) => `- \`${s}\` — customer BYOK API key (stays strictly inside your GitHub-hosted runner)`).join("\n")}
 
 ## 5. Commit, Trigger, and Review Private Compliance PR
-1. Commit \`.github/workflows/23security.yml\` on a branch, open a PR (or push to default branch if requested), and ensure GitHub Actions has \`id-token: write\` allowed.
-2. Trigger the workflow manually:
+1. Commit \`.github/workflows/23security.yml\` on a branch, open a PR (or merge to the default branch — required for scheduled \`cron\` triggers), and ensure GitHub Actions has \`id-token: write\` allowed.
+2. Trigger the workflow manually for an immediate first run:
    \`\`\`bash
    gh workflow run 23security.yml${ghRepoFlag}
    \`\`\`
@@ -287,8 +445,13 @@ export function generateLlmsTxt(catalog: readonly ProfileDigestInfo[]): string {
 > Zero-Code-Access, Cryptographically Verifiable Multi-Model Security Attestation Platform. All evaluations execute read-only inside the customer's own official GitHub-hosted runner using pinned open-source GitHub Actions (\`23Step/23security-actions@v1.0.0\`). 23Security never clones, receives, stores, or inspects customer source code or BYOK LLM API keys.
 
 ## Dynamic AI Setup Instructions
-- [Interactive Setup & Dynamic AI Instructions UI](https://23security.io/start): Configure company slug, approved V1.0 models, 16 testing profiles, visibility mode, and copy tailored instructions for Claude Code, Antigravity, Codex, Cursor, or \`AGENTS.md\`.
-- [Machine-Readable Dynamic Markdown Endpoint](https://23security.io/start.md): Accepts query parameters \`?company=<slug>&profiles=<csv>&models=<csv>&visibility=<public|invite_only>&format=<prompt|agents|cursor>&repo=<owner/repo>\` and returns \`text/markdown\`.
+- [Interactive Setup & Dynamic AI Instructions UI](https://23security.io/start): Configure company slug, run cadence (manual/daily/weekly/monthly + optional skip-if-no-commits guard), approved V1.0 models, 16 testing profiles, visibility mode, recurring subscriptions / auto-top-up, and copy tailored instructions for Claude Code, Antigravity, Codex, Cursor, or \`AGENTS.md\`.
+- [Machine-Readable Dynamic Markdown Endpoint](https://23security.io/start.md): Accepts query parameters \`?company=<slug>&profiles=<csv>&models=<csv>&visibility=<public|invite_only>&cadence=<manual|daily|weekly|monthly>&skip_unchanged=<0|1>&skip_no_credits=<0|1>&format=<prompt|agents|cursor>&repo=<owner/repo>\` and returns \`text/markdown\`.
+
+## Automated Cadence, Pre-Flight & Billing APIs
+- Pre-flight OIDC + credit check (\`POST https://api.23security.io/api/v1/attestations/preflight\`): Verifies GitHub OIDC claims and unused credits before calling BYOK LLMs (zero LLM tokens wasted if credits hit 0).
+- Recurring Subscriptions (\`POST https://api.23security.io/api/v1/billing/subscriptions/checkout\`): Daily, weekly, or monthly Stripe Subscriptions with automatic OIDC repo credit grants on \`invoice.paid\`.
+- Off-Session Auto-Top-Up (\`POST https://api.23security.io/api/v1/billing/auto-topup/setup\`): Saves a card via Stripe Setup Checkout to automatically refill credits when balance drops to 0 or below threshold.
 
 ## Approved V1.0 Frontier Models (Strictly Independent 0–950 23Sec Scores)
 - \`gemini-neon xhard\` → \`23Sec-V1.0-Gemini\`

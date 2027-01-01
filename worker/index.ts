@@ -4,6 +4,7 @@ import profilesCatalog from "../src/data/profiles-catalog.json";
 import {
   generateDynamicAiInstructions,
   generateLlmsTxt,
+  sanitizeCadence,
   type AiInstructionFormat,
   type ProfileDigestInfo,
   type VisibilityMode,
@@ -145,6 +146,9 @@ export default {
           .filter(Boolean);
         const visibility: VisibilityMode =
           params.get("visibility") === "invite_only" ? "invite_only" : "public";
+        const cadence = sanitizeCadence(params.get("cadence"));
+        const skipIfNoChanges = params.get("skip_unchanged") === "1";
+        const skipIfNoCredits = params.get("skip_no_credits") === "1";
         const require23Pass = params.get("require_23pass") === "1";
         const rawFormat = params.get("format");
         const format: AiInstructionFormat =
@@ -157,6 +161,9 @@ export default {
             profiles,
             models,
             visibility,
+            cadence,
+            skipIfNoChanges,
+            skipIfNoCredits,
             require23Pass,
             format,
           },
